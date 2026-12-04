@@ -1,0 +1,304 @@
+{
+ "plan": {
+  "id": "tpl-weekend",
+  "name": "Weekend gathering",
+  "kind": "template",
+  "dates": "",
+  "venue": "",
+  "note": "A few days together under one roof: meals every day, rooms, guests and a budget.",
+  "days": 3
+ },
+ "docs": [
+  {
+   "path": "meta/config",
+   "data": {
+    "sections": [
+     {
+      "key": "d1",
+      "kind": "day",
+      "label": "Day 1",
+      "long": "Day 1",
+      "date": "",
+      "note": "",
+      "color": 1
+     },
+     {
+      "key": "d2",
+      "kind": "day",
+      "label": "Day 2",
+      "long": "Day 2",
+      "date": "",
+      "note": "",
+      "color": 2
+     },
+     {
+      "key": "d3",
+      "kind": "day",
+      "label": "Day 3",
+      "long": "Day 3",
+      "date": "",
+      "note": "",
+      "color": 3
+     }
+    ],
+    "entryTypes": [
+     {
+      "name": "Meal",
+      "slots": [
+       "Breakfast",
+       "Brunch",
+       "Lunch",
+       "Dinner",
+       "Dessert",
+       "Drinks",
+       "To go"
+      ],
+      "daily": [
+       "Breakfast",
+       "Lunch",
+       "Dinner"
+      ],
+      "sourceLabel": "Food source",
+      "sources": [
+       "Bring",
+       "Pick up on arrival",
+       "Shop locally",
+       "Catered",
+       "Deliver",
+       "Make"
+      ]
+     },
+     {
+      "name": "Activity"
+     },
+     {
+      "name": "Travel"
+     },
+     {
+      "name": "Schedule"
+     },
+     {
+      "name": "Logistics",
+      "general": true
+     }
+    ],
+    "itemKinds": [],
+    "statuses": [
+     {
+      "name": "Not started",
+      "light": "red"
+     },
+     {
+      "name": "In progress",
+      "light": "amber",
+      "doing": true
+     },
+     {
+      "name": "GTG",
+      "light": "green",
+      "done": true
+     }
+    ],
+    "tables": [
+     {
+      "id": "logistics",
+      "name": "Logistics",
+      "list": true,
+      "fields": [
+       {
+        "key": "title",
+        "label": "What",
+        "type": "text",
+        "title": true
+       },
+       {
+        "key": "done",
+        "label": "Done",
+        "type": "check"
+       },
+       {
+        "key": "photo",
+        "label": "Photo",
+        "type": "photo"
+       }
+      ]
+     },
+     {
+      "id": "guests",
+      "name": "Guests",
+      "one": "household",
+      "group": "rsvp",
+      "fields": [
+       {
+        "key": "household",
+        "label": "Household",
+        "type": "text",
+        "title": true
+       },
+       {
+        "key": "contact",
+        "label": "Contact",
+        "type": "text"
+       },
+       {
+        "key": "adults",
+        "label": "Adults",
+        "type": "number",
+        "sum": true
+       },
+       {
+        "key": "kids",
+        "label": "Kids",
+        "type": "number",
+        "sum": true
+       },
+       {
+        "key": "rsvp",
+        "label": "RSVP",
+        "type": "choice",
+        "options": [
+         "Yes",
+         "No",
+         "Pending"
+        ],
+        "quick": true,
+        "attention": [
+         "Pending"
+        ]
+       },
+       {
+        "key": "notes",
+        "label": "Notes",
+        "type": "long"
+       }
+      ]
+     },
+     {
+      "id": "rooms",
+      "name": "Rooms",
+      "one": "room",
+      "group": "building",
+      "fields": [
+       {
+        "key": "building",
+        "label": "Building",
+        "type": "text"
+       },
+       {
+        "key": "room",
+        "label": "Room",
+        "type": "text",
+        "title": true
+       },
+       {
+        "key": "who",
+        "label": "Who",
+        "type": "text"
+       },
+       {
+        "key": "adults",
+        "label": "Adults",
+        "type": "number",
+        "sum": true
+       },
+       {
+        "key": "kids",
+        "label": "Kids",
+        "type": "number",
+        "sum": true
+       },
+       {
+        "key": "photo",
+        "label": "Photo",
+        "type": "photo"
+       },
+       {
+        "key": "notes",
+        "label": "Notes",
+        "type": "long"
+       }
+      ]
+     },
+     {
+      "id": "budget",
+      "name": "Budget",
+      "one": "line",
+      "group": "category",
+      "fields": [
+       {
+        "key": "category",
+        "label": "Category",
+        "type": "text"
+       },
+       {
+        "key": "description",
+        "label": "Description",
+        "type": "text",
+        "title": true
+       },
+       {
+        "key": "est",
+        "label": "Estimate",
+        "type": "money",
+        "sum": true
+       },
+       {
+        "key": "paid",
+        "label": "Paid",
+        "type": "money",
+        "sum": true
+       },
+       {
+        "key": "paidBy",
+        "label": "Paid by",
+        "type": "person"
+       },
+       {
+        "key": "notes",
+        "label": "Notes",
+        "type": "long"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "path": "meta/people",
+   "data": {
+    "people": [],
+    "teams": []
+   }
+  },
+  {
+   "path": "rows/logistics-01",
+   "data": {
+    "t": "logistics",
+    "seq": 10,
+    "title": "Send invitations",
+    "done": false,
+    "photo": ""
+   }
+  },
+  {
+   "path": "rows/logistics-02",
+   "data": {
+    "t": "logistics",
+    "seq": 20,
+    "title": "Decide who sleeps where",
+    "done": false,
+    "photo": ""
+   }
+  },
+  {
+   "path": "rows/logistics-03",
+   "data": {
+    "t": "logistics",
+    "seq": 30,
+    "title": "Plan the grocery run",
+    "done": false,
+    "photo": ""
+   }
+  }
+ ]
+}

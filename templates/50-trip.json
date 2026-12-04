@@ -1,0 +1,289 @@
+{
+ "plan": {
+  "id": "tpl-trip",
+  "name": "Trip",
+  "kind": "template",
+  "dates": "",
+  "venue": "",
+  "note": "Things to book and pack before you go, then a day-by-day itinerary.",
+  "days": 3
+ },
+ "docs": [
+  {
+   "path": "meta/config",
+   "data": {
+    "sections": [
+     {
+      "key": "d1",
+      "kind": "day",
+      "label": "Day 1",
+      "long": "Day 1",
+      "date": "",
+      "note": "",
+      "color": 1
+     },
+     {
+      "key": "d2",
+      "kind": "day",
+      "label": "Day 2",
+      "long": "Day 2",
+      "date": "",
+      "note": "",
+      "color": 2
+     },
+     {
+      "key": "d3",
+      "kind": "day",
+      "label": "Day 3",
+      "long": "Day 3",
+      "date": "",
+      "note": "",
+      "color": 3
+     }
+    ],
+    "entryTypes": [
+     {
+      "name": "Travel",
+      "slots": [
+       "Flight",
+       "Train",
+       "Drive",
+       "Ferry"
+      ],
+      "daily": [],
+      "sourceLabel": "Booked through",
+      "sources": []
+     },
+     {
+      "name": "Stay"
+     },
+     {
+      "name": "Activity"
+     },
+     {
+      "name": "Meal",
+      "slots": [
+       "Breakfast",
+       "Lunch",
+       "Dinner"
+      ],
+      "daily": [],
+      "sourceLabel": "",
+      "sources": []
+     },
+     {
+      "name": "Task",
+      "general": true
+     }
+    ],
+    "itemKinds": [],
+    "statuses": [
+     {
+      "name": "Not started",
+      "light": "red"
+     },
+     {
+      "name": "In progress",
+      "light": "amber",
+      "doing": true
+     },
+     {
+      "name": "GTG",
+      "light": "green",
+      "done": true
+     }
+    ],
+    "tables": [
+     {
+      "id": "before-you-go",
+      "name": "Before you go",
+      "list": true,
+      "fields": [
+       {
+        "key": "title",
+        "label": "What",
+        "type": "text",
+        "title": true
+       },
+       {
+        "key": "done",
+        "label": "Done",
+        "type": "check"
+       },
+       {
+        "key": "photo",
+        "label": "Photo",
+        "type": "photo"
+       }
+      ]
+     },
+     {
+      "id": "bookings",
+      "name": "Bookings",
+      "one": "booking",
+      "group": "kind",
+      "fields": [
+       {
+        "key": "what",
+        "label": "What",
+        "type": "text",
+        "title": true
+       },
+       {
+        "key": "kind",
+        "label": "Kind",
+        "type": "choice",
+        "options": [
+         "Flight",
+         "Stay",
+         "Car",
+         "Activity"
+        ]
+       },
+       {
+        "key": "ref",
+        "label": "Confirmation",
+        "type": "text"
+       },
+       {
+        "key": "date",
+        "label": "Date",
+        "type": "date"
+       },
+       {
+        "key": "cost",
+        "label": "Cost",
+        "type": "money",
+        "sum": true
+       },
+       {
+        "key": "paid",
+        "label": "Paid",
+        "type": "check",
+        "quick": true
+       },
+       {
+        "key": "notes",
+        "label": "Notes",
+        "type": "long"
+       }
+      ]
+     },
+     {
+      "id": "budget",
+      "name": "Budget",
+      "one": "line",
+      "group": "category",
+      "fields": [
+       {
+        "key": "category",
+        "label": "Category",
+        "type": "text"
+       },
+       {
+        "key": "description",
+        "label": "Description",
+        "type": "text",
+        "title": true
+       },
+       {
+        "key": "est",
+        "label": "Estimate",
+        "type": "money",
+        "sum": true
+       },
+       {
+        "key": "paid",
+        "label": "Paid",
+        "type": "money",
+        "sum": true
+       },
+       {
+        "key": "notes",
+        "label": "Notes",
+        "type": "long"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "path": "meta/people",
+   "data": {
+    "people": [],
+    "teams": []
+   }
+  },
+  {
+   "path": "rows/before-you-go-01",
+   "data": {
+    "t": "before-you-go",
+    "seq": 10,
+    "title": "Book travel",
+    "done": false,
+    "photo": ""
+   }
+  },
+  {
+   "path": "rows/before-you-go-02",
+   "data": {
+    "t": "before-you-go",
+    "seq": 20,
+    "title": "Book places to stay",
+    "done": false,
+    "photo": ""
+   }
+  },
+  {
+   "path": "rows/before-you-go-03",
+   "data": {
+    "t": "before-you-go",
+    "seq": 30,
+    "title": "Check passports and visas",
+    "done": false,
+    "photo": ""
+   }
+  },
+  {
+   "path": "rows/before-you-go-04",
+   "data": {
+    "t": "before-you-go",
+    "seq": 40,
+    "title": "Pack",
+    "done": false,
+    "photo": ""
+   }
+  },
+  {
+   "path": "rows/before-you-go-05",
+   "data": {
+    "t": "before-you-go",
+    "seq": 50,
+    "title": "Passport and tickets",
+    "done": false,
+    "photo": ""
+   }
+  },
+  {
+   "path": "rows/before-you-go-06",
+   "data": {
+    "t": "before-you-go",
+    "seq": 60,
+    "title": "Chargers and adapters",
+    "done": false,
+    "photo": ""
+   }
+  },
+  {
+   "path": "rows/before-you-go-07",
+   "data": {
+    "t": "before-you-go",
+    "seq": 70,
+    "title": "Medicine",
+    "done": false,
+    "photo": ""
+   }
+  }
+ ]
+}
