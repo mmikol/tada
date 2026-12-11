@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="planner-backend" content="static">
+<meta name="planner-data" content="mmikol/tada-data">
+<meta name="planner-was-at" content="/muster/">
+<meta name="planner-data-was" content="mmikol/muster-data">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://api.github.com https://api.anthropic.com; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Events</title>
+<link rel="icon" href="favicon.ico?v=62860529" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="icon-32.png?v=62860529" type="image/png" sizes="32x32">
+<link rel="icon" href="icon-64.png?v=62860529" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="icon-180.png?v=62860529">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#faf9f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161615" media="(prefers-color-scheme: dark)">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TA-DA">
+<script src="v/20ba3cc197db/js/first.js"></script>
+<link rel="stylesheet" href="v/20ba3cc197db/app.css">
+<link rel="stylesheet" href="v/20ba3cc197db/glass.css">
+<link rel="stylesheet" href="v/20ba3cc197db/plain.css">
+</head>
+<body data-screen="boot">
+<aside class="side">
+  <div class="ident">
+    <a class="mark" href="#/"><img class="m-cal" src="mark.png?v=62860529" alt=""><img class="m-logo" src="logo.png?v=62860529" alt=""><span id="mark"></span></a>
+    <button type="button" class="side-off" id="side-off" aria-label="Hide the side list" title="Hide the side list"></button>
+    <h1 id="title"></h1>
+    <span class="sub" id="sub"></span>
+  </div>
+  <nav class="nav" id="nav" aria-label="Views"></nav>
+</aside>
+<div class="side-grip" id="side-grip" role="separator" aria-orientation="vertical" aria-label="Width of the side list" aria-valuemin="160" aria-valuemax="520" tabindex="0" title="Drag to change the width. Double-click for the usual width."></div>
+<div class="shade" id="shade"></div>
+<div class="main">
+  <header class="bar">
+    <div class="bar-a">
+      <button type="button" class="menu" id="menu" aria-label="Menu" aria-controls="nav" aria-expanded="false"><i></i></button>
+      <a class="bar-logo" id="bar-logo" href="#/" title="All events"><img src="mark.png?v=62860529" alt="" width="32" height="32"></a>
+      <span class="here" id="here"></span>
+    </div>
+    <div class="bar-b">
+      <span class="save" id="save" role="status"></span>
+      <span class="undo"><details class="mm" id="more"><summary class="btn sm" aria-label="More actions" title="More actions">⋯</summary><div class="mm-pop"></div></details><button type="button" class="btn sm" id="edit" aria-label="Edit" title="Edit" hidden><span class="ni ni-edit" aria-hidden="true"></span></button><button type="button" class="btn sm" id="undo" aria-label="Undo" title="Undo" disabled><span class="ni ni-undo" aria-hidden="true"></span><span class="uw">Undo</span></button><button type="button" class="btn sm" id="redo" aria-label="Redo" title="Redo" disabled><span class="ni ni-redo" aria-hidden="true"></span><span class="uw">Redo</span></button><button type="button" class="btn sm" id="new" aria-label="New" title="New" hidden><span class="ni ni-new" aria-hidden="true"></span></button></span>
+    </div>
+    <div class="bar-c" id="ends" hidden><span class="undo" role="group" aria-label="The open form"></span></div>
+    <div class="gpop ask-q" id="ask" role="group" aria-label="Before it is done" hidden></div>
+  </header>
+  <main class="wrap"><div id="view"><div class="loader" role="status"><span class="ld-hop"><img src="logo.png?v=62860529" alt="" width="72" height="72"></span><i class="ld-sh"></i><span class="ld-say">Opening…</span><span class="ld-late">A slow connection can take a little while.</span></div></div></main>
+</div>
+<button type="button" class="ai-fab" id="ai-open" aria-label="Assistant" title="Assistant" aria-expanded="false" hidden><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5.4C11.5 3.5 8.7 3 7.6 5 5.6 4.8 4.3 6.7 5 8.5 3.1 9.2 2.7 11.6 4 13 3.2 14.8 4.2 17 6.2 17.3 6.6 19.5 9.2 20.5 10.8 19.2 11.6 18.6 12 17.8 12 16.8ZM12 10.2C10.4 10.2 9.3 9.5 8.9 8.2M6.4 12.6C7.7 12.2 8.9 12.6 9.5 13.6M12 14.6C10.9 14.7 10.1 15.2 9.8 16.2M12 5.4C12.5 3.5 15.3 3 16.4 5 18.4 4.8 19.7 6.7 19 8.5 20.9 9.2 21.3 11.6 20 13 20.8 14.8 19.8 17 17.8 17.3 17.4 19.5 14.8 20.5 13.2 19.2 12.4 18.6 12 17.8 12 16.8ZM12 10.2C13.6 10.2 14.7 9.5 15.1 8.2M17.6 12.6C16.3 12.2 15.1 12.6 14.5 13.6M12 14.6C13.1 14.7 13.9 15.2 14.2 16.2"/><path class="ai-fab-x" d="M7 7l10 10M17 7 7 17"/></svg></button>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden><span id="toast-t"></span><button id="toast-b" type="button" hidden>Undo</button></div>
+<!-- Glass (glass.css): the maps a pane bends what is behind it by, in Full, where the browser can (Chromium) -->
+<svg class="lg-defs" width="0" height="0" style="position:absolute;width:0;height:0" aria-hidden="true" focusable="false"><filter id="lg-bend-y" x="0" y="0" width="1" height="1" primitiveUnits="objectBoundingBox" color-interpolation-filters="sRGB"><feImage href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' preserveAspectRatio='none'%3E%3ClinearGradient id='x'%3E%3Cstop offset='0' stop-color='rgb(128,0,0)'/%3E%3C/linearGradient%3E%3ClinearGradient id='y' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='rgb(0,255,0)'/%3E%3Cstop offset='0.096' stop-color='rgb(0,200,0)'/%3E%3Cstop offset='0.32' stop-color='rgb(0,128,0)'/%3E%3Cstop offset='0.68' stop-color='rgb(0,128,0)'/%3E%3Cstop offset='0.904' stop-color='rgb(0,56,0)'/%3E%3Cstop offset='1' stop-color='rgb(0,0,0)'/%3E%3C/linearGradient%3E%3Crect width='100' height='100' fill='url(%23x)'/%3E%3Crect width='100' height='100' fill='url(%23y)' style='mix-blend-mode:screen'/%3E%3C/svg%3E" x="0" y="0" width="1" height="1" preserveAspectRatio="none" result="m"/><feDisplacementMap in="SourceGraphic" in2="m" scale="0.26" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="lg-bend" x="0" y="0" width="1" height="1" primitiveUnits="objectBoundingBox" color-interpolation-filters="sRGB"><feImage href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' preserveAspectRatio='none'%3E%3ClinearGradient id='x'%3E%3Cstop offset='0' stop-color='rgb(255,0,0)'/%3E%3Cstop offset='0.048' stop-color='rgb(200,0,0)'/%3E%3Cstop offset='0.16' stop-color='rgb(128,0,0)'/%3E%3Cstop offset='0.84' stop-color='rgb(128,0,0)'/%3E%3Cstop offset='0.952' stop-color='rgb(56,0,0)'/%3E%3Cstop offset='1' stop-color='rgb(0,0,0)'/%3E%3C/linearGradient%3E%3ClinearGradient id='y' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='rgb(0,255,0)'/%3E%3Cstop offset='0.048' stop-color='rgb(0,200,0)'/%3E%3Cstop offset='0.16' stop-color='rgb(0,128,0)'/%3E%3Cstop offset='0.84' stop-color='rgb(0,128,0)'/%3E%3Cstop offset='0.952' stop-color='rgb(0,56,0)'/%3E%3Cstop offset='1' stop-color='rgb(0,0,0)'/%3E%3C/linearGradient%3E%3Crect width='100' height='100' fill='url(%23x)'/%3E%3Crect width='100' height='100' fill='url(%23y)' style='mix-blend-mode:screen'/%3E%3C/svg%3E" x="0" y="0" width="1" height="1" preserveAspectRatio="none" result="m"/><feDisplacementMap in="SourceGraphic" in2="m" scale="0.07" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="lg-bend-orb" x="0" y="0" width="1" height="1" primitiveUnits="objectBoundingBox" color-interpolation-filters="sRGB"><feImage href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' preserveAspectRatio='none'%3E%3ClinearGradient id='x'%3E%3Cstop offset='0' stop-color='rgb(255,0,0)'/%3E%3Cstop offset='0.114' stop-color='rgb(200,0,0)'/%3E%3Cstop offset='0.38' stop-color='rgb(128,0,0)'/%3E%3Cstop offset='0.62' stop-color='rgb(128,0,0)'/%3E%3Cstop offset='0.886' stop-color='rgb(56,0,0)'/%3E%3Cstop offset='1' stop-color='rgb(0,0,0)'/%3E%3C/linearGradient%3E%3ClinearGradient id='y' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='rgb(0,255,0)'/%3E%3Cstop offset='0.114' stop-color='rgb(0,200,0)'/%3E%3Cstop offset='0.38' stop-color='rgb(0,128,0)'/%3E%3Cstop offset='0.62' stop-color='rgb(0,128,0)'/%3E%3Cstop offset='0.886' stop-color='rgb(0,56,0)'/%3E%3Cstop offset='1' stop-color='rgb(0,0,0)'/%3E%3C/linearGradient%3E%3Crect width='100' height='100' fill='url(%23x)'/%3E%3Crect width='100' height='100' fill='url(%23y)' style='mix-blend-mode:screen'/%3E%3C/svg%3E" x="0" y="0" width="1" height="1" preserveAspectRatio="none" result="m"/><feDisplacementMap in="SourceGraphic" in2="m" scale="0.3" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+<script type="module" src="v/20ba3cc197db/js/main.js"></script>
+</body>
+</html>

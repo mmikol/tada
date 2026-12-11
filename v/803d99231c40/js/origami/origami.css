@@ -1,0 +1,94 @@
+/* Origami: the paper fills the space it is given, on a table of its own; the model and its step sit in a corner, the one word (FOLD!, Crease!)
+   up top, in its place what a finished model says when tapped, the buttons along the bottom, × in the other corner. Clear of a phone's notch and its home
+   bar. The picker is a toy box: each model on its own paper, tipped a little, the papers bouncing in one after another, a model wiggling under
+   the pointer. Only transforms and opacity move, and nothing moves with reduced motion. The pointer's look says what a drag does: grab the
+   paper to move it, turn it from the table around it. */
+.og{--og-t:max(0.75rem,env(safe-area-inset-top));--og-l:max(0.75rem,env(safe-area-inset-left));--og-r:max(0.75rem,env(safe-area-inset-right));--og-b:max(0.75rem,env(safe-area-inset-bottom));
+  position:relative;width:100%;height:100%;min-height:22rem;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;font:inherit;
+  background:color-mix(in srgb,Canvas 93%,#c9b48f);color:CanvasText}
+.og-c{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.og-c[data-look="grab"]{cursor:grab}
+.og-c[data-look="grabbing"]{cursor:grabbing}
+.og-c[data-look="turn"]{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke-linecap='round'%3E%3Cpath d='M19 12a7 7 0 1 1-2.05-4.95' stroke='%23fff' stroke-width='4.5'/%3E%3Cpath d='M19 12a7 7 0 1 1-2.05-4.95' stroke='%232b2118' stroke-width='2'/%3E%3C/g%3E%3Cpath d='M20.5 3v5.5H15z' fill='%232b2118' stroke='%23fff' stroke-width='1.2' stroke-linejoin='round'/%3E%3C/svg%3E") 12 12,alias}
+.og-card{position:absolute;top:var(--og-t);left:var(--og-l);max-width:min(22rem,calc(50% - 1.5rem));padding:0.75rem 0.875rem;border-radius:0.75rem;
+  background:color-mix(in srgb,Canvas 88%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 1px 3px rgba(0,0,0,.12);pointer-events:none}
+.og-card:empty{display:none}
+.og-card p{margin:0}
+.og-of{opacity:.7;font-variant-numeric:tabular-nums}
+.og-k{display:flex;align-items:center;gap:0.45rem;font-size:0.75rem;letter-spacing:.04em;text-transform:uppercase;opacity:.75}
+.og-sw{flex:none;width:0.75rem;height:0.75rem;border-radius:0.15rem;background:var(--og-paper,#ef8a3c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.15);rotate:12deg}      /* the paper's colour, a little square of it */
+.og-cue{position:absolute;left:0;right:0;top:3%;text-align:center;font-size:clamp(2.75rem,10vw,5.5rem);font-weight:800;letter-spacing:.04em;line-height:1;color:#1f9d55;
+  text-shadow:0 2px 0 Canvas,0 6px 18px rgba(31,157,85,.35);pointer-events:none}
+.og-cue[hidden],.og-quip[hidden]{display:none}
+.og-cue.pop{animation:og-pop .35s cubic-bezier(.2,1.6,.4,1)}
+@keyframes og-pop{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
+.og-quip{position:absolute;left:50%;top:5%;translate:-50% 0;max-width:min(90%,24rem);padding:0.35rem 0.9rem;border-radius:999px;
+  background:Canvas;border:2px solid var(--og-paper,#ef8a3c);box-shadow:0 3px 0 color-mix(in srgb,var(--og-paper,#ef8a3c) 40%,transparent);
+  font-size:clamp(1rem,3.2vw,1.35rem);font-weight:700;line-height:1.25;text-align:center;pointer-events:none}
+.og-quip.pop{animation:og-pop .45s .12s cubic-bezier(.2,1.6,.4,1) both}
+.og-sr{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.og-bar{position:absolute;left:0;right:0;bottom:var(--og-b);display:flex;justify-content:center;gap:0.5rem;flex-wrap:wrap;padding:0 0.75rem;pointer-events:none}
+.og-bar span{display:flex;gap:inherit}      /* what the game does, and what the paper does: where one row is too short, each is a row */
+.og-bar span:not(:has(>:not([hidden]))){display:none}
+.og-b[hidden]{display:none}
+.og-b{pointer-events:auto;font:inherit;font-size:0.875rem;padding:0.5rem 0.875rem;border-radius:999px;border:1px solid color-mix(in srgb,CanvasText 18%,transparent);
+  background:color-mix(in srgb,Canvas 90%,transparent);color:inherit;cursor:pointer;transition:scale .15s}
+.og-b:active:not(:disabled){scale:.94}
+.og-b:disabled{opacity:.4;cursor:default}
+.og-go{background:#0f9aa0;border-color:#0f9aa0;color:#fff;font-weight:600;box-shadow:0 3px 0 #0b7378}
+.og-duo .og-go,.og-go[hidden]{display:none}      /* the Duo held open: the hinge is the button */
+.og-x{position:absolute;z-index:1;top:var(--og-t);right:var(--og-r);width:2.5rem;height:2.5rem;padding:0;display:grid;place-items:center;font-size:1.5rem;line-height:1}
+
+/* ---------- the toy box ---------- */
+.og-pick{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;gap:0.75rem;padding:1rem 1rem 1.5rem;text-align:center;overflow-y:auto;
+  touch-action:pan-y;overscroll-behavior:contain;
+  background:radial-gradient(circle at 12% 10%,color-mix(in srgb,#ffcd3c 16%,transparent),transparent 38%),radial-gradient(circle at 90% 85%,color-mix(in srgb,#3d8fd6 13%,transparent),transparent 42%),
+    radial-gradient(circle at 85% 12%,color-mix(in srgb,#f0609a 11%,transparent),transparent 30%),color-mix(in srgb,Canvas 94%,transparent)}
+.og-pick::before,.og-pick::after{content:'';flex:1 0 0}      /* centred when it fits, scrolled from the top when it does not */
+.og-pick[hidden]{display:none}
+.og:has(.og-pick:not([hidden])) :is(.og-bar,.og-card){display:none}
+.og-pick h2{display:flex;align-items:center;gap:0.5rem;margin:0;font-size:clamp(1.6rem,5vw,2.25rem)}
+.og-plane{width:1.6em;height:1em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 40'%3E%3Cpath d='M2 20 62 2 40 38 30 24Z' fill='%233d8fd6' stroke='%232b2118' stroke-width='1.5' stroke-linejoin='round'/%3E%3Cpath d='M30 24 62 2' stroke='%232b2118' stroke-width='1.2'/%3E%3Cpath d='M30 24 34 34 40 38' fill='%232f6fae' stroke='%232b2118' stroke-width='1.2' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;
+  animation:og-glide 3.2s ease-in-out 2}      /* twice, then still */
+@keyframes og-glide{0%,100%{transform:translate(0,0) rotate(-4deg)}50%{transform:translate(0.25rem,-0.3rem) rotate(4deg)}}
+.og-ms{display:grid;grid-template-columns:repeat(auto-fill,minmax(clamp(7rem,27vw,9.5rem),1fr));gap:clamp(0.75rem,2.2vw,1.15rem);width:min(100%,54rem);padding:0.25rem}
+.og-m{position:relative;isolation:isolate;display:grid;justify-items:center;gap:0.1rem;padding:0.75rem 0.5rem 0.7rem;border:0;border-radius:0.9rem;background:none;
+  color:inherit;font:inherit;cursor:pointer;rotate:var(--tilt,0deg);filter:drop-shadow(0 4px 5px color-mix(in srgb,var(--paper) 30%,rgba(0,0,0,.12)));
+  transition:translate .3s cubic-bezier(.3,1.7,.5,1),rotate .3s cubic-bezier(.3,1.7,.5,1),scale .15s;animation:og-in .6s cubic-bezier(.3,1.55,.5,1) both;animation-delay:calc(var(--i,0) * 45ms)}
+.og-m::before{content:'';position:absolute;inset:0;z-index:-1;border-radius:inherit;background:color-mix(in srgb,var(--paper) 16%,Canvas);
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--paper) 40%,transparent);clip-path:polygon(0 0,calc(100% - 1.3rem) 0,100% 1.3rem,100% 100%,0 100%)}      /* a sheet with its corner turned down */
+.og-m::after{content:'';position:absolute;top:0;right:0;width:1.3rem;height:1.3rem;border-radius:0 0 0 0.3rem;background:linear-gradient(225deg,transparent 50%,var(--back) 50%);
+  box-shadow:-1px 1px 2px rgba(0,0,0,.1)}
+.og-m canvas{width:clamp(4.75rem,19vw,7rem);height:clamp(4.75rem,19vw,7rem)}
+.og-m span{font-weight:700}
+.og-m small{opacity:.6}
+.og-m:focus-visible{outline:3px solid var(--paper);outline-offset:3px}
+.og-m:active{scale:.96}
+@media (hover:hover){
+  .og-m:hover{translate:0 -0.3rem;rotate:0deg}
+  .og-m:hover canvas{animation:og-wiggle .7s ease-in-out}
+}
+@keyframes og-in{0%{opacity:0;transform:translateY(1.25rem) scale(.6)}60%{opacity:1}100%{opacity:1;transform:none}}
+@keyframes og-wiggle{0%,100%{transform:none}20%{transform:rotate(-7deg) scale(1.04)}45%{transform:rotate(6deg) scale(1.06)}70%{transform:rotate(-3deg)}}
+
+/* ---------- across a seam: two screens with a hinge between (--og-gap-l, --og-gap-r: its edges, from this box's left). The paper's crease goes
+   in the gap's middle; the words, the buttons and the picker's papers keep to either side of it. ---------- */
+.og-probe{position:fixed;top:0;height:0;visibility:hidden;pointer-events:none;left:env(viewport-segment-right 0 0,0px);
+  width:calc(env(viewport-segment-left 1 0,0px) - env(viewport-segment-right 0 0,0px))}
+.og-seam .og-card{max-width:calc(var(--og-gap-l) - 1.5rem)}
+.og-seam :is(.og-cue,.og-quip){top:calc(var(--og-t) + 3.5rem)}      /* one screen is narrow: under the step, as on a phone */
+.og-seam .og-cue{right:auto;width:var(--og-gap-l)}
+.og-seam .og-quip{left:calc(var(--og-gap-l) / 2);max-width:calc(var(--og-gap-l) - 1.5rem)}
+.og-seam .og-bar{left:var(--og-gap-r)}
+.og-seam .og-pick{padding-inline:0}
+.og-two{display:grid;grid-template-columns:var(--og-gap-l) calc(var(--og-gap-r) - var(--og-gap-l)) minmax(0,1fr);align-self:stretch;align-items:start}
+.og-two>*{min-width:0;padding:0 0.75rem}
+.og-two>:first-child{grid-column:1;display:flex;flex-direction:column;align-items:center;gap:0.75rem}
+.og-two>:last-child{grid-column:3}
+
+@media (prefers-reduced-motion:reduce){
+  .og-card{backdrop-filter:none;-webkit-backdrop-filter:none}
+  .og-cue.pop,.og-quip.pop,.og-plane,.og-m,.og-m:hover canvas{animation:none}
+  .og-m,.og-b{transition:none}
+}
+@media (max-width:640px){.og-cue,.og-quip{top:calc(var(--og-t) + 3.5rem)}}      /* a narrow screen: the word under the step, not over it */

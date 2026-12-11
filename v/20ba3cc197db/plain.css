@@ -1,0 +1,215 @@
+/* Whimsy's far left: the app as a basic web page of the 1990s, as a browser drew one that asked for nothing: a white page in Times, blue underlined links that
+   turn purple once followed, centred titles over a rule, bulleted lists, tables with a border round every cell, grey push buttons, and words where the app
+   has icons. Nothing floats, nothing is rounded, nothing moves. The side list is the frame on the left.
+   This device chooses it (Settings, This device: Whimsy, 1990s, kept as app.plain); first.js puts it on <html> before the page is drawn (data-plain), with the
+   light colours and with Glass and Whimsy off, whose own choices wait until it is taken off. Screen only: paper is untouched. */
+@media screen{
+  :root[data-plain]{
+    --bg:#ffffff; --side:#ffffff; --surface:#ffffff; --ink:#000000; --muted:#333333; --line:#808080; --chip:#ffffff; --sel:#ffffff;
+    --accent:#0000ee; --accent-soft:#ffffcc; --on-accent:#ffffff; --good:#006600; --warn:#993300; --bad:#cc0000;
+    --p2:#000080; --p1:#8080c0; --p0:#c0c0c0;
+    --display:"Times New Roman",Times,serif; --body:"Times New Roman",Times,serif; --round:"Times New Roman",Times,serif; --ui-font:Arial,Helvetica,sans-serif;
+    --out:#dfdfdf #808080 #808080 #dfdfdf; --in:#808080 #dfdfdf #dfdfdf #808080;      /* the two ways a table's lines were shaded: the table stands out, its cells are let in */
+    --arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='18'%3E%3Cpath fill='%23c0c0c0' d='M0 0h16v18H0z'/%3E%3Cpath fill='%23fff' d='M0 0h16v1H1v17H0z'/%3E%3Cpath fill='%23606060' d='M16 0v18H0v-1h15V0z'/%3E%3Cpath d='M4 7h8l-4 4z'/%3E%3C/svg%3E");
+    --rail-w:0px; --rail-r:0px; --rail:0px;      /* no stack at the right to keep clear of */
+    color-scheme:light;
+  }
+  :root[data-plain] *,:root[data-plain] *::before,:root[data-plain] *::after{border-radius:0!important;box-shadow:none!important;text-shadow:none!important;animation:none!important;transition:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+  :root[data-plain] .ld-late{animation:late 0s 5s forwards!important}      /* not a movement: the line a slow start shows after a while */
+  :root[data-plain] body{font-size:1rem;line-height:1.25;background:#fff}
+  :root[data-plain] :focus-visible{outline:1px dotted #000!important;outline-offset:1px}
+
+  /* ---------- text: one face, three sizes of heading, and a rule ---------- */
+  :root[data-plain] :is(#view,.side,.bar) *{letter-spacing:0;text-transform:none}
+  :root[data-plain] #view .vh{display:block;text-align:center;border-bottom:2px groove #d0d0d0;padding:0 0 0.75rem;margin:0 0 1rem;position:static;background:none}
+  :root[data-plain] #view .vh>h2{font:700 2rem/1.2 var(--display);margin:0}
+  :root[data-plain] .vh>h2::after{content:none}
+  :root[data-plain] .vh>.vh-n{display:block;font:italic 1rem/1.3 var(--display);color:#000}
+  :root[data-plain] :is(.vh>.dot,.nav .dot,.gh>.dot,.ni,.nav svg,.findbox svg,.pb,.kr,.bar-logo,.side-grip){display:none!important}
+  :root[data-plain] #view :is(h3,h3.lst,.box>.gh,.fh b){font:700 1.1875rem/1.3 var(--display);color:#000;padding-inline:0}
+  :root[data-plain] #view :is(h3.lst){margin:1.25rem 0 0.5rem;padding:0}
+  :root[data-plain] #view .box>.gh{background:none;border:0;margin:0;padding:0.75rem 0 0.375rem}
+  :root[data-plain] .box>.gh>.gx{font-style:italic;font-weight:400}
+  :root[data-plain] #view :is(.muted,small,.legend,.ctx,.n){color:#000;font-family:var(--body)}
+
+  /* ---------- links ---------- */
+  :root[data-plain] :is(.lnk,.eb,.nav a,.nt,.nplus,.nsec,.nmm>summary,.lseg a,.seg button,.seg a,.side-off,.eye,.eye-a,.eye-h,.more,.lx,.fh small,.card>b,.kpi-b .kl,.cfb),:root[data-plain] #view a:not(.btn,.card){color:#0000ee;text-decoration:underline;text-underline-offset:auto;background:none;border:0;font-family:var(--body);font-weight:400}
+  :root[data-plain] :is(.nav,#view) a:not(.btn,.card):visited{color:#551a8b}
+  :root[data-plain] :is(.lnk,.eb,.nav a,.lseg a,.seg button,.nplus,.nsec,.nt):active{color:#ff0000!important;transform:none}
+  :root[data-plain] :is(.lnk,.eb,.nav a,.lseg a,.seg button,.nplus,.nmm>summary,.kpi-b,.card,.ag,.rr):hover{background:none}
+
+  /* ---------- the frame on the left ---------- */
+  :root[data-plain] body.app .side{--head-w:0px;background:#fff;border-right:5px outset #dfdfdf;padding-inline:0.75rem}
+  :root[data-plain] .ident{display:block;padding:0.75rem 0;margin:0;border-bottom:2px groove #d0d0d0}
+  :root[data-plain] .ident .mark{display:inline-block;margin:0}
+  :root[data-plain] .ident .mark img{border:2px solid #0000ee;width:3rem;height:3rem}
+  :root[data-plain] .ident h1{font:700 1.1875rem/1.25 var(--display);margin:0.5rem 0 0.25rem}
+  :root[data-plain] .ident .sub{font-size:0.875rem;color:#000}
+  :root[data-plain] .side-off{position:static;float:right;width:auto;height:auto;font-size:0.875rem}
+  :root[data-plain] .side-off::before{content:"[hide]";position:static;width:auto;height:auto;background:none;border:0;-webkit-mask:none;mask:none}
+  :root[data-plain] .side-off::after{content:none}
+  :root[data-plain] .nav{padding:0.5rem 0}
+  :root[data-plain] .nav>div{margin:0 0 0.75rem;padding:0}
+  :root[data-plain] .nav a{display:block;padding:0.125rem 0 0.125rem 1.125rem;margin:0;min-height:0;position:relative;font-size:1rem}
+  :root[data-plain] .nav a::before{content:"\2022";position:absolute;inset:auto auto auto 0.25rem;width:auto;height:auto;color:#000;background:none;border:0;transform:none;margin:0;-webkit-mask:none;mask:none;display:block}
+  :root[data-plain] .nav a::after{content:none}
+  :root[data-plain] .nav a[aria-current="page"]{color:#000!important;font-weight:700;text-decoration:none}
+  :root[data-plain] .nl{padding:0;min-height:0}
+  :root[data-plain] .nl .nt{font:700 1rem/1.4 var(--display);color:#000;text-decoration:none;padding:0}
+  :root[data-plain] .nl .nt::after{content:none}
+  :root[data-plain] :is(.nplus,.nmm>summary){width:auto;height:auto;min-width:0;min-height:0;font-size:0!important;padding:0.125rem;opacity:1}
+  :root[data-plain] :is(.nplus,.nmm>summary)::after{content:"[edit]";font-size:0.8125rem;color:#0000ee;position:static;inset:auto;background:none}
+  :root[data-plain] :is(.nplus,.nmm.plus>summary)::after{content:"[add]"}
+
+  /* ---------- the top of the page: the event's name, then a row of buttons that say what they do ---------- */
+  :root[data-plain] body.app .bar{position:relative;inset:auto;display:block;width:auto;height:auto;padding:0.75rem var(--pad) 0.5rem;pointer-events:auto}
+  :root[data-plain] body.app .bar::before{content:none}
+  :root[data-plain] body.app .bar-a{flex-direction:row;width:auto;min-height:0;padding:0;gap:0.625rem;margin:0 0 0.625rem;background:none}
+  :root[data-plain] body.app .bar .bar-b{position:static!important;display:block;width:auto;height:auto;min-height:0;padding:0;margin:0;background:none;border:0;transform:none}
+  :root[data-plain] body.app .undo{display:flex;flex-flow:row wrap;gap:0.25rem;width:auto}
+  :root[data-plain] body.app.nav-open :is(.bar .bar-b,.here){visibility:hidden}      /* under the side list, which is out over the page */
+  :root[data-plain] body.app .here{font:700 1.1875rem/1.2 var(--display)}
+  :root[data-plain] :is(.undo .btn,.menu,.ai-fab)>*{display:none}
+  :root[data-plain] :is(.undo .btn,.menu,.ai-fab)::before{content:none}
+  :root[data-plain] :is(.undo .btn,.menu,.ai-fab)::after{content:attr(aria-label);position:static}
+  :root[data-plain] .undo>.btn::after{content:attr(title)}
+  :root[data-plain] .mm-pop .btn::after{content:none}
+  :root[data-plain] .menu[aria-expanded="true"]::after{content:"Close"}
+  :root[data-plain] #more[inert]{opacity:1}
+  :root[data-plain] #more[inert]>summary{color:#808080!important}
+  :root[data-plain] #more>summary{font-size:0!important;line-height:0!important;gap:0}
+  :root[data-plain] #more>summary::after{content:"More...";font-size:0.8125rem;line-height:1.3;display:block}
+  :root[data-plain] body.app .save{font:italic 0.875rem/1.4 var(--body)}
+  :root[data-plain] body.app .save.busy:is([data-s="ok"],[data-s="saving"]){height:auto;width:auto;padding:0.25rem 0 0;font-size:0.875rem;color:#000}      /* the word, not the ring */
+  :root[data-plain] body.app .save::before{display:none}
+  :root[data-plain] body.app .wrap{padding-top:0.25rem;padding-bottom:1.5rem}
+  :root[data-plain] .ai-fab:not([hidden]){position:static;display:block!important;width:max-content!important;justify-self:center;margin:0 auto 1.5rem;grid-column:-2}      /* at the foot of the page */
+
+  /* ---------- push buttons and fields ---------- */
+  :root[data-plain] :is(.btn,.menu,.ai-fab,.toast button,body.app .bar .menu,body.app .undo .btn){display:inline-block;width:auto;height:auto;min-width:0;min-height:0;background:#c0c0c0!important;color:#000!important;border:2px outset #f0f0f0!important;padding:0.1875rem 0.625rem!important;font:400 0.8125rem/1.3 var(--ui-font)!important;opacity:1;text-decoration:none!important;transform:none!important}
+  :root[data-plain] :is(.btn,.menu,.ai-fab,.toast button):active:not(:disabled),:root[data-plain] .btn[aria-expanded="true"],:root[data-plain] .undo .btn[aria-pressed="true"]{border-style:inset!important}
+  :root[data-plain] body .btn:disabled{color:#808080!important}
+  :root[data-plain] .btn[hidden],:root[data-plain] .ai-fab[hidden]{display:none!important}
+  :root[data-plain] :is(input:not([type=checkbox],[type=radio],[type=file],[type=color],[type=range]),textarea,select){background-color:#fff;border:2px solid!important;border-color:#707070 #d0d0d0 #d0d0d0 #707070!important;padding:0.125rem 0.25rem;font-family:var(--ui-font);color:#000}
+  :root[data-plain] select{-webkit-appearance:none;appearance:none;background:#fff var(--arrow) right center/1rem 100% no-repeat;padding-right:1.25rem}
+  :root[data-plain] input:is([type=checkbox],[type=radio]){-webkit-appearance:auto;appearance:auto;accent-color:#000080;background:none;border:0;width:0.9375rem;height:0.9375rem}
+  :root[data-plain] input:is([type=checkbox],[type=radio])::before{content:none}
+  :root[data-plain] .sl:is(*,#view *)::before,:root[data-plain] .sl i{display:none}
+  :root[data-plain] .sl input{-webkit-appearance:auto;appearance:auto}
+  :root[data-plain] .pick,:root[data-plain] .pick.framed{padding:0!important;border:0!important;background:none!important;min-height:0}
+  :root[data-plain] .pick>.pv{display:none}
+  :root[data-plain] .pick>select{position:static;opacity:1;width:auto;max-width:100%;height:auto;font-size:0.8125rem;padding:0.125rem 1.25rem 0.125rem 0.25rem}
+  :root[data-plain] .pick .pn{font:400 1rem/1.3 var(--body);color:#000}
+  :root[data-plain] .findbox{background:none;border:0;padding:0;gap:0.375rem;min-height:0}
+  :root[data-plain] .findbox::before{content:"Search:";position:static;width:auto;height:auto}
+  :root[data-plain] .findbox input{flex:1 1 auto;font-size:0.875rem;width:auto}
+  @media (pointer:coarse){      /* a finger's size; and a phone's browser zooms in on a field whose letters are smaller */
+    :root[data-plain] :is(.btn,.menu,.ai-fab,body.app .bar .menu,body.app .undo .btn){padding:0.4375rem 0.75rem!important;font-size:0.9375rem!important}
+    :root[data-plain] :is(.findbox input,.pick>select){font-size:1rem;min-height:2rem}
+    :root[data-plain] #more>summary::after{font-size:0.9375rem}
+    :root[data-plain] .nav a{padding-block:0.3125rem}
+    :root[data-plain] :is(.nplus,.nmm>summary){padding:0.375rem 0.25rem}
+  }
+
+  /* ---------- a choice of a few: links in a row ---------- */
+  :root[data-plain] :is(.seg,.lseg){display:flex;flex-wrap:wrap;gap:0.25rem 0;background:none;border:0;padding:0}
+  :root[data-plain] :is(.seg button,.seg a,.lseg a){padding:0.125rem 0;font-size:1rem;opacity:1;gap:0}
+  :root[data-plain] :is(.seg,.lseg) .n{margin-left:0.25rem;font-size:1rem}
+  :root[data-plain] :is(.seg,.lseg) .n::before{content:"("}
+  :root[data-plain] :is(.seg,.lseg) .n::after{content:")"}
+  :root[data-plain] #view :is(.seg,.lseg) .n{color:inherit}
+  :root[data-plain] :is(.seg,.lseg)>*+*::before{content:"|";position:static;display:inline-block;margin:0 0.5rem;color:#000;font-weight:400;width:auto;height:auto;background:none}
+  :root[data-plain] :is(.seg,.lseg)>:is([aria-pressed="true"],[aria-current]){color:#000!important;font-weight:700;text-decoration:none!important;background:none!important}
+
+  /* ---------- tables: a line round the whole, and one round every cell ---------- */
+  :root[data-plain] #view :is(.box,.card,.kpi,.ev,.evl,.scroll,.rr,.shb){background:none;border:0}
+  :root[data-plain] #view :is(.box,.card){padding-inline:0}
+  :root[data-plain] #view table:not(.pt){border:1px solid;border-color:var(--out);border-collapse:separate;border-spacing:2px;background:#fff}
+  :root[data-plain] #view table:not(.pt) :is(th,td){border:1px solid;border-color:var(--in);padding:0.1875rem 0.375rem;font-size:0.9375rem;color:#000;background:#fff}
+  :root[data-plain] #view table:not(.pt) thead th{background:#c0c0c0;font:700 0.9375rem/1.3 var(--display);text-align:center}
+  :root[data-plain] #view table :is(input:not([type=checkbox]),textarea){border:0!important;font:400 0.9375rem/1.3 var(--body);background:none;padding:0}
+  :root[data-plain] .kpis{display:grid;gap:2px;border:1px solid;border-color:var(--out);padding:2px}
+  :root[data-plain] #view .kpi{border:1px solid;border-color:var(--in);padding:0.375rem 0.5rem;text-align:center;display:block}
+  :root[data-plain] .kpi .kl{display:block;font:400 1rem/1.3 var(--body)}
+  :root[data-plain] .kpi .kl::after{content:none}
+  :root[data-plain] .kpi:not(.kpi-b) .kl{color:#000}
+  :root[data-plain] .kpi b,:root[data-plain] .kpi b .kpc{display:inline;font:700 1.5rem/1.3 var(--display)}
+  :root[data-plain] .kpi small{display:block;font-size:0.875rem}
+  :root[data-plain] :is(.kinfo,.eye,.eye-a,.eye-h)>svg{display:none}
+  :root[data-plain] :is(.kinfo,.eye,.eye-a){display:inline;width:auto;height:auto;margin:0 0 0 0.25rem!important;padding:0;font-size:0.875rem}
+  :root[data-plain] .kinfo::after{content:"(?)";color:#0000ee;text-decoration:underline;cursor:help}
+  :root[data-plain] :is(.eye,.eye-a,.eye-h)::after{content:"[show]";position:static}
+  :root[data-plain] :is(.eye,.eye-a,.eye-h)[aria-pressed="true"]::after{content:"[hide]"}
+  :root[data-plain] .eye-a{margin:0 0.25rem 0 0!important}
+  /* money kept out of sight: stars, pressed to show it as the blur is */
+  :root[data-plain] .kpi-s.hid b{filter:none;font-size:0}
+  :root[data-plain] .kpi-s.hid b::after{content:"***";font-size:1.5rem}
+  :root[data-plain] .kpi-s.hid small{display:none}
+  :root[data-plain] #view .hid td.sec{font-size:0}
+  :root[data-plain] #view .hid td.sec>*{display:none}
+  :root[data-plain] #view .hid td.sec:not(.e)::after{content:"***";font-size:0.9375rem}
+  /* the Agenda's rows are a table's too */
+  :root[data-plain] #view .agb{padding:0}
+  :root[data-plain] #view .agb .ag{gap:2px;margin:0;padding:1px 2px;border:0;border-inline:1px solid;border-color:var(--out);align-items:stretch;background:none}
+  :root[data-plain] #view .agb .ag>*{border:1px solid;border-color:var(--in);padding:0.1875rem 0.375rem;margin:0;min-height:1.25em;font-size:0.9375rem;color:#000}
+  :root[data-plain] #view .agb .gh+.ag{border-top:1px solid #dfdfdf;padding-top:2px}
+  :root[data-plain] #view .agb .ag:last-child{border-bottom:1px solid #808080;padding-bottom:2px}
+  :root[data-plain] #view .agb .ag-h>*{background:#c0c0c0;font:700 0.9375rem/1.3 var(--display);text-align:center}
+  :root[data-plain] #view .agb .bad{color:var(--bad)}
+
+  @container rows (max-width:40rem){      /* narrow: when, then what with who under it */
+    :root[data-plain] #view .agb .ag{grid-template-columns:max-content minmax(0,1fr);gap:0 0.625rem;padding:0.25rem 0.375rem;border:1px solid;border-color:var(--in);margin-bottom:2px}
+    :root[data-plain] #view .agb .ag>*{border:0;padding:0;min-height:0}
+    :root[data-plain] #view .agb .ag::before,:root[data-plain] #view .agb .ag::after,:root[data-plain] #view .agb .ag-c.who::before{content:none}
+    :root[data-plain] #view .agb .ag .time{min-width:4.25rem;white-space:nowrap}
+    :root[data-plain] #view .agb .ag>.ag-c.none{grid-column:2;grid-row:auto;font-size:0.9375rem}
+    :root[data-plain] #view .agb .ag-h{display:none}
+  }
+  @container view (max-width:40rem){      /* narrow: a row is a block of lines, with one border round it */
+    :root[data-plain] #view table:is(.sh,.meter) :is(td,th){border:0}
+    :root[data-plain] #view table:is(.sh,.meter) tbody tr{border:1px solid;border-color:var(--in);margin-bottom:2px}
+  }
+  :root[data-plain] #view .sh.mv tbody th.c-t{padding-left:1.25rem}      /* clear of the grip */
+  /* a sheet is as long as it is, and the page scrolls */
+  :root[data-plain] .sh-x{max-height:none!important;overflow:auto visible}
+  :root[data-plain] .wrap.fill .sh-x::after{content:none}
+  :root[data-plain] form.ga.add{border:0;min-height:0;padding:0.125rem 0}
+  :root[data-plain] #view table :is(input:not([type=checkbox]),textarea){padding:0.125rem 0.25rem}
+
+  /* ---------- lists: a bullet, the thing, what is beside it ---------- */
+  :root[data-plain] #view .rr{border:0;padding:0.125rem 0;min-height:0}
+  :root[data-plain] #view .rr.ln{gap:0 0.5rem}
+  :root[data-plain] #view .rr.ln:not(:has(>.ltk))::before{content:"\2022";margin-left:1rem}
+  :root[data-plain] #view .rr.ln:not(.led,.lopen)>.who{flex:0 1 auto}
+  :root[data-plain] .lend{flex-direction:row;gap:0.5rem;align-items:baseline;font-size:1rem;color:#000}
+  :root[data-plain] .lend::before{content:"-"}
+  :root[data-plain] #view .ev{border-bottom:2px groove #d0d0d0;padding:0.5rem 0}
+  :root[data-plain] #view .ev-b{padding-bottom:0.25rem}
+  :root[data-plain] .tg{padding-block:0.25rem}
+  :root[data-plain] .ctl>.pick:first-child{margin-left:0!important}
+  :root[data-plain] #view:is([data-v="agenda"],[data-v="lists"]),:root[data-plain] #view .evl{display:block;columns:auto}      /* one column, however wide the page */
+  :root[data-plain] .tg .nm{font-weight:700}
+  :root[data-plain] .cards{display:block}
+  :root[data-plain] #view .card{display:flex;flex-wrap:wrap;gap:0 0.625rem;align-items:baseline;width:100%;color:#000;text-decoration:none;text-align:left;padding:0.125rem 0 0.125rem 1.25rem;margin:0;position:relative;min-height:0;font-size:1rem}
+  :root[data-plain] #view .card::before{content:"\2022";position:absolute;inset:0.125rem auto auto 0.25rem;width:auto;height:auto;background:none;line-height:1.3}
+  :root[data-plain] #view .card::after{content:none}
+  :root[data-plain] #view .card>*{width:auto;margin:0;font-size:1rem;color:#000;flex:none;max-width:100%}
+  :root[data-plain] #view .card>b{font:400 1rem/1.3 var(--body);color:#0000ee}
+  :root[data-plain] #view .card>b::before{content:none}
+  :root[data-plain] #view .card>:is(.cov,.th:empty){display:none}
+  :root[data-plain] #view .card>.th{font-style:italic}
+
+  /* ---------- menus, forms and what is said at the foot: plain boxes ---------- */
+  :root[data-plain] body.app .bar :is(.bar-c,.ask-q){display:none}      /* a form ends at its foot */
+  :root[data-plain] body.app .fe{display:flex}
+  :root[data-plain] .sh tr.rft:has(.fe){display:table-row}
+  :root[data-plain] .fe:has(>.ask,>.swask)>[data-ic]:not([data-ic="done"]){display:none}
+  :root[data-plain] :is(.mm-pop,.gpop,.seek,.ai,.nask,.newev){background:#fff!important;border:2px outset #dfdfdf!important}
+  :root[data-plain] body.app #more>.mm-pop{inset:100% auto auto 0}
+  :root[data-plain] .mm-pop .btn,:root[data-plain] body.app #more>.mm-pop .btn{display:block;background:none!important;border:0!important;color:#0000ee!important;text-decoration:underline!important;text-align:left;font:400 1rem/1.3 var(--body)!important}
+  :root[data-plain] .ed{background:none;border:2px groove #dfdfdf;padding:0.75rem}
+  :root[data-plain] .ed label,:root[data-plain] .lab{font:400 1rem/1.3 var(--body);color:#000}
+  :root[data-plain] .toast{background:#ffffcc;color:#000;border:1px solid #000;font-family:var(--body)}
+  :root[data-plain] .hp{background:none;border:0;padding:0}
+  :root[data-plain] .amorph{background:none;border:0;padding:0}
+}

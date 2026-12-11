@@ -1,0 +1,1126 @@
+{
+ "plan": {
+  "id": "tpl-classic",
+  "name": "Classic",
+  "kind": "template",
+  "dates": "",
+  "venue": "",
+  "note": "A house full of people for a few days: the schedule and its meals, who brings what, rooms, shirts and the money.",
+  "days": 4
+ },
+ "docs": [
+  {
+   "path": "meta/config",
+   "data": {
+    "sections": [
+     {
+      "key": "d1",
+      "kind": "day",
+      "label": "Day 1",
+      "long": "Day 1",
+      "date": "",
+      "note": "",
+      "color": 1
+     },
+     {
+      "key": "d2",
+      "kind": "day",
+      "label": "Day 2",
+      "long": "Day 2",
+      "date": "",
+      "note": "",
+      "color": 2
+     },
+     {
+      "key": "d3",
+      "kind": "day",
+      "label": "Day 3",
+      "long": "Day 3",
+      "date": "",
+      "note": "",
+      "color": 3
+     },
+     {
+      "key": "d4",
+      "kind": "day",
+      "label": "Day 4",
+      "long": "Day 4",
+      "date": "",
+      "note": "",
+      "color": 4
+     }
+    ],
+    "entryTypes": [
+     {
+      "name": "Activity"
+     },
+     {
+      "name": "Meal"
+     },
+     {
+      "name": "Travel"
+     },
+     {
+      "name": "Schedule"
+     }
+    ],
+    "tax": {
+     "on": false,
+     "rate": 8
+    },
+    "peopleSheet": "people",
+    "tables": [
+     {
+      "id": "supplies",
+      "name": "Supplies",
+      "one": "row",
+      "group": "",
+      "fields": [
+       {
+        "key": "title",
+        "label": "What",
+        "type": "text",
+        "title": true
+       },
+       {
+        "key": "kind",
+        "label": "List",
+        "type": "choice",
+        "options": [
+         "TODO",
+         "Shop",
+         "Pack"
+        ],
+        "lists": true
+       },
+       {
+        "key": "for",
+        "label": "For",
+        "type": "link",
+        "to": "~schedule",
+        "many": true
+       },
+       {
+        "key": "dri",
+        "label": "DRI",
+        "type": "people"
+       },
+       {
+        "key": "helpers",
+        "label": "Helpers",
+        "type": "people"
+       },
+       {
+        "key": "status",
+        "label": "Status",
+        "type": "choice",
+        "options": [
+         "Not started",
+         "In progress",
+         "GTG"
+        ]
+       },
+       {
+        "key": "packed",
+        "label": "Packed",
+        "type": "check",
+        "then": "shopping>bring"
+       },
+       {
+        "key": "qty",
+        "label": "How many",
+        "type": "number"
+       },
+       {
+        "key": "each",
+        "label": "Per event",
+        "type": "check"
+       },
+       {
+        "key": "total",
+        "label": "Qty",
+        "type": "formula",
+        "formula": "=IF([How many] = \"\", \"\", IF([Per event], [How many] * COUNTA([For]), [How many]))"
+       },
+       {
+        "key": "unit",
+        "label": "Unit",
+        "type": "choice",
+        "options": [
+         "pack",
+         "box",
+         "bag",
+         "bottle",
+         "can",
+         "jar",
+         "tub",
+         "carton",
+         "case",
+         "tray",
+         "roll",
+         "bunch",
+         "loaf",
+         "dozen",
+         "piece",
+         "set",
+         "cup",
+         "gallon",
+         "liter",
+         "lb",
+         "oz"
+        ]
+       },
+       {
+        "key": "where",
+        "label": "Store",
+        "type": "text"
+       },
+       {
+        "key": "costper",
+        "label": "Cost per",
+        "type": "money",
+        "counts": ""
+       },
+       {
+        "key": "totalcost",
+        "label": "Total cost",
+        "type": "formula",
+        "formula": "=IF([Cost per] = \"\", \"\", IF([Qty] = \"\", 1, IF([Qty] = 0, 1, [Qty])) * [Cost per])",
+        "fmt": "money",
+        "counts": "planned"
+       },
+       {
+        "key": "notes",
+        "label": "Notes",
+        "type": "long"
+       }
+      ],
+      "views": [
+       {
+        "id": "v-bring",
+        "name": "Pack list",
+        "flt": {
+         "kind": [
+          "Pack"
+         ]
+        },
+        "group": "dri"
+       },
+       {
+        "id": "v-shop",
+        "name": "Shop list",
+        "flt": {
+         "kind": [
+          "Shop"
+         ],
+         "status": [
+          "(Blanks)",
+          "Not started",
+          "In progress"
+         ]
+        },
+        "group": "where"
+       }
+      ]
+     },
+     {
+      "id": "tasks",
+      "name": "Tasks",
+      "one": "row",
+      "group": "",
+      "fields": [
+       {
+        "key": "title",
+        "label": "What",
+        "type": "text",
+        "title": true
+       },
+       {
+        "key": "kind",
+        "label": "List",
+        "type": "choice",
+        "options": [
+         "TODO",
+         "Shop",
+         "Pack"
+        ],
+        "lists": true
+       },
+       {
+        "key": "when",
+        "label": "When",
+        "type": "choice",
+        "options": [
+         "Day before",
+         "Arrival",
+         "Party setup",
+         "Pack-up",
+         "Check-out"
+        ]
+       },
+       {
+        "key": "day",
+        "label": "Day",
+        "type": "date"
+       },
+       {
+        "key": "at",
+        "label": "Time",
+        "type": "time"
+       },
+       {
+        "key": "for",
+        "label": "For",
+        "type": "link",
+        "to": "~schedule",
+        "many": true
+       },
+       {
+        "key": "dri",
+        "label": "DRI",
+        "type": "people"
+       },
+       {
+        "key": "helpers",
+        "label": "Helpers",
+        "type": "people"
+       },
+       {
+        "key": "status",
+        "label": "Status",
+        "type": "choice",
+        "options": [
+         "Not started",
+         "In progress",
+         "GTG"
+        ]
+       },
+       {
+        "key": "notes",
+        "label": "Notes",
+        "type": "long"
+       }
+      ]
+     },
+     {
+      "id": "rsvps",
+      "name": "RSVPs",
+      "one": "household",
+      "group": "",
+      "fields": [
+       {
+        "key": "household",
+        "label": "Household",
+        "type": "text",
+        "title": true
+       },
+       {
+        "key": "contact",
+        "label": "POC",
+        "type": "text"
+       },
+       {
+        "key": "people",
+        "label": "People",
+        "type": "formula",
+        "sum": true,
+        "formula": "=COUNTIFS(People[Household], [Household], People[RSVP], \"<>No\", People[Age], \"<>Pet\")"
+       },
+       {
+        "key": "adults",
+        "label": "Adults",
+        "type": "formula",
+        "sum": true,
+        "formula": "=COUNTIFS(People[Household], [Household], People[RSVP], \"<>No\", People[Age], \"Adult\")"
+       },
+       {
+        "key": "kids",
+        "label": "Kids",
+        "type": "formula",
+        "sum": true,
+        "formula": "=COUNTIFS(People[Household], [Household], People[RSVP], \"<>No\", People[Age], \"Kid\")"
+       },
+       {
+        "key": "rsvp",
+        "label": "RSVP",
+        "type": "formula",
+        "options": [
+         "Yes",
+         "No",
+         "Pending"
+        ],
+        "attention": [
+         "Pending"
+        ],
+        "formula": "=XLOOKUP([Household], People[Household], People[RSVP], \"\")"
+       },
+       {
+        "key": "recipe",
+        "label": "Recipe",
+        "type": "choice",
+        "options": [
+         "Pending",
+         "Done"
+        ]
+       },
+       {
+        "key": "pets",
+        "label": "Pets",
+        "type": "number"
+       },
+       {
+        "key": "notes",
+        "label": "Notes",
+        "type": "long"
+       }
+      ]
+     },
+     {
+      "id": "rooms",
+      "name": "Room Assignments",
+      "one": "room",
+      "group": "building",
+      "fields": [
+       {
+        "key": "photo",
+        "label": "Photo",
+        "type": "photo"
+       },
+       {
+        "key": "building",
+        "label": "Building",
+        "type": "choice",
+        "options": [
+         "Main house"
+        ]
+       },
+       {
+        "key": "room",
+        "label": "Room",
+        "type": "text",
+        "title": true
+       },
+       {
+        "key": "who",
+        "label": "Who",
+        "type": "formula",
+        "formula": "=TEXTJOIN(\", \", TRUE, FILTER(People[Name], People[Room] = [Room]))"
+       },
+       {
+        "key": "people",
+        "label": "People",
+        "type": "formula",
+        "sum": true,
+        "formula": "=COUNTIFS(People[Room], [Room], People[Age], \"<>Pet\")"
+       },
+       {
+        "key": "notes",
+        "label": "Notes",
+        "type": "long"
+       }
+      ]
+     },
+     {
+      "id": "shirts",
+      "name": "Shirts",
+      "one": "shirt",
+      "group": "size",
+      "fields": [
+       {
+        "key": "person",
+        "label": "For",
+        "type": "person",
+        "title": true
+       },
+       {
+        "key": "size",
+        "label": "Size",
+        "type": "choice",
+        "options": [
+         "Youth S",
+         "Youth M",
+         "Adult S",
+         "Adult M",
+         "Adult L",
+         "Adult XL"
+        ]
+       },
+       {
+        "key": "order",
+        "label": "Ordered by",
+        "type": "person"
+       },
+       {
+        "key": "ordered",
+        "label": "Ordered on",
+        "type": "date"
+       },
+       {
+        "key": "notes",
+        "label": "Notes",
+        "type": "long"
+       }
+      ]
+     },
+     {
+      "id": "contributions",
+      "name": "Contributions",
+      "one": "contribution",
+      "group": "",
+      "fields": [
+       {
+        "key": "name",
+        "label": "From",
+        "type": "text",
+        "title": true
+       },
+       {
+        "key": "amount",
+        "label": "Amount",
+        "type": "money",
+        "counts": "in",
+        "sum": true
+       },
+       {
+        "key": "status",
+        "label": "Status",
+        "type": "choice",
+        "options": [
+         "Not started",
+         "In progress",
+         "GTG"
+        ],
+        "attention": [
+         "Pending"
+        ]
+       },
+       {
+        "key": "toward",
+        "label": "Toward",
+        "type": "link",
+        "to": "~schedule",
+        "many": true
+       },
+       {
+        "key": "towarditems",
+        "label": "Toward items",
+        "type": "link",
+        "to": "supplies",
+        "many": true
+       },
+       {
+        "key": "notes",
+        "label": "Notes",
+        "type": "long"
+       }
+      ]
+     },
+     {
+      "id": "receipts",
+      "name": "Receipts",
+      "one": "receipt",
+      "group": "",
+      "fields": [
+       {
+        "key": "title",
+        "label": "What",
+        "type": "text",
+        "title": true
+       },
+       {
+        "key": "paidby",
+        "label": "Paid by",
+        "type": "person"
+       },
+       {
+        "key": "amount",
+        "label": "Amount",
+        "type": "money",
+        "counts": "spent"
+       },
+       {
+        "key": "photo",
+        "label": "Receipt",
+        "type": "photo"
+       },
+       {
+        "key": "notes",
+        "label": "Notes",
+        "type": "long"
+       }
+      ]
+     },
+     {
+      "id": "people",
+      "name": "People",
+      "one": "person",
+      "group": "household",
+      "fields": [
+       {
+        "key": "name",
+        "label": "Name",
+        "type": "text",
+        "title": true
+       },
+       {
+        "key": "household",
+        "label": "Household",
+        "type": "link",
+        "to": "rsvps"
+       },
+       {
+        "key": "rsvp",
+        "label": "RSVP",
+        "type": "choice",
+        "options": [
+         "Yes",
+         "No",
+         "Pending"
+        ],
+        "out": [
+         "No"
+        ]
+       },
+       {
+        "key": "age",
+        "label": "Age",
+        "type": "choice",
+        "options": [
+         "Adult",
+         "Kid",
+         "Pet"
+        ]
+       },
+       {
+        "key": "room",
+        "label": "Room",
+        "type": "link",
+        "to": "rooms"
+       },
+       {
+        "key": "arrival",
+        "label": "Arrival",
+        "type": "text"
+       },
+       {
+        "key": "departure",
+        "label": "Departure",
+        "type": "text"
+       },
+       {
+        "key": "notes",
+        "label": "Notes",
+        "type": "text"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "path": "meta/people",
+   "data": {
+    "people": [],
+    "teams": []
+   }
+  },
+  {
+   "path": "entries/e01",
+   "data": {
+    "sec": "d1",
+    "seq": 10,
+    "type": "Schedule",
+    "meal": false,
+    "title": "Guests arrive",
+    "start": "16:00",
+    "end": "",
+    "due": "",
+    "location": "",
+    "owner": "",
+    "helpers": [],
+    "crew": [],
+    "source": "",
+    "status": "",
+    "notes": ""
+   }
+  },
+  {
+   "path": "entries/e02",
+   "data": {
+    "sec": "d1",
+    "seq": 20,
+    "type": "Meal",
+    "meal": true,
+    "title": "Welcome dinner",
+    "start": "18:30",
+    "end": "",
+    "due": "",
+    "location": "",
+    "owner": "",
+    "helpers": [],
+    "crew": [],
+    "source": "",
+    "status": "",
+    "notes": ""
+   }
+  },
+  {
+   "path": "entries/e03",
+   "data": {
+    "sec": "d2",
+    "seq": 30,
+    "type": "Meal",
+    "meal": true,
+    "title": "Breakfast",
+    "start": "08:30",
+    "end": "",
+    "due": "",
+    "location": "",
+    "owner": "",
+    "helpers": [],
+    "crew": [],
+    "source": "",
+    "status": "",
+    "notes": ""
+   }
+  },
+  {
+   "path": "entries/e04",
+   "data": {
+    "sec": "d2",
+    "seq": 40,
+    "type": "Activity",
+    "meal": false,
+    "title": "Outing",
+    "start": "10:30",
+    "end": "",
+    "due": "",
+    "location": "",
+    "owner": "",
+    "helpers": [],
+    "crew": [],
+    "source": "",
+    "status": "",
+    "notes": ""
+   }
+  },
+  {
+   "path": "entries/e05",
+   "data": {
+    "sec": "d2",
+    "seq": 50,
+    "type": "Meal",
+    "meal": true,
+    "title": "Lunch",
+    "start": "12:30",
+    "end": "",
+    "due": "",
+    "location": "",
+    "owner": "",
+    "helpers": [],
+    "crew": [],
+    "source": "",
+    "status": "",
+    "notes": ""
+   }
+  },
+  {
+   "path": "entries/e06",
+   "data": {
+    "sec": "d2",
+    "seq": 60,
+    "type": "Meal",
+    "meal": true,
+    "title": "Dinner",
+    "start": "18:30",
+    "end": "",
+    "due": "",
+    "location": "",
+    "owner": "",
+    "helpers": [],
+    "crew": [],
+    "source": "",
+    "status": "",
+    "notes": ""
+   }
+  },
+  {
+   "path": "entries/e07",
+   "data": {
+    "sec": "d3",
+    "seq": 70,
+    "type": "Meal",
+    "meal": true,
+    "title": "Brunch",
+    "start": "10:00",
+    "end": "",
+    "due": "",
+    "location": "",
+    "owner": "",
+    "helpers": [],
+    "crew": [],
+    "source": "",
+    "status": "",
+    "notes": ""
+   }
+  },
+  {
+   "path": "entries/e08",
+   "data": {
+    "sec": "d3",
+    "seq": 80,
+    "type": "Schedule",
+    "meal": false,
+    "title": "Group photo",
+    "start": "12:00",
+    "end": "",
+    "due": "",
+    "location": "",
+    "owner": "",
+    "helpers": [],
+    "crew": [],
+    "source": "",
+    "status": "",
+    "notes": ""
+   }
+  },
+  {
+   "path": "entries/e09",
+   "data": {
+    "sec": "d3",
+    "seq": 90,
+    "type": "Meal",
+    "meal": true,
+    "title": "Celebration dinner",
+    "start": "18:00",
+    "end": "",
+    "due": "",
+    "location": "",
+    "owner": "",
+    "helpers": [],
+    "crew": [],
+    "source": "",
+    "status": "",
+    "notes": ""
+   }
+  },
+  {
+   "path": "entries/e10",
+   "data": {
+    "sec": "d3",
+    "seq": 100,
+    "type": "Meal",
+    "meal": true,
+    "title": "Dessert: Cake",
+    "start": "19:30",
+    "end": "",
+    "due": "",
+    "location": "",
+    "owner": "",
+    "helpers": [],
+    "crew": [],
+    "source": "",
+    "status": "",
+    "notes": ""
+   }
+  },
+  {
+   "path": "entries/e11",
+   "data": {
+    "sec": "d4",
+    "seq": 110,
+    "type": "Meal",
+    "meal": true,
+    "title": "Grab-and-go breakfast",
+    "start": "08:00",
+    "end": "",
+    "due": "",
+    "location": "",
+    "owner": "",
+    "helpers": [],
+    "crew": [],
+    "source": "",
+    "status": "",
+    "notes": ""
+   }
+  },
+  {
+   "path": "entries/e12",
+   "data": {
+    "sec": "d4",
+    "seq": 120,
+    "type": "Schedule",
+    "meal": false,
+    "title": "Pack up and clean",
+    "start": "09:00",
+    "end": "",
+    "due": "",
+    "location": "",
+    "owner": "",
+    "helpers": [],
+    "crew": [],
+    "source": "",
+    "status": "",
+    "notes": ""
+   }
+  },
+  {
+   "path": "entries/e13",
+   "data": {
+    "sec": "d4",
+    "seq": 130,
+    "type": "Schedule",
+    "meal": false,
+    "title": "Check-out",
+    "start": "11:00",
+    "end": "",
+    "due": "",
+    "location": "",
+    "owner": "",
+    "helpers": [],
+    "crew": [],
+    "source": "",
+    "status": "",
+    "notes": ""
+   }
+  },
+  {
+   "path": "rows/task-01",
+   "data": {
+    "t": "tasks",
+    "seq": 10,
+    "title": "Send the invitations",
+    "kind": "TODO",
+    "when": "",
+    "day": "",
+    "at": "",
+    "dri": [],
+    "helpers": [],
+    "status": "Not started",
+    "notes": "",
+    "for": []
+   }
+  },
+  {
+   "path": "rows/task-02",
+   "data": {
+    "t": "tasks",
+    "seq": 20,
+    "title": "Assign rooms",
+    "kind": "TODO",
+    "when": "",
+    "day": "",
+    "at": "",
+    "dri": [],
+    "helpers": [],
+    "status": "Not started",
+    "notes": "",
+    "for": []
+   }
+  },
+  {
+   "path": "rows/task-03",
+   "data": {
+    "t": "tasks",
+    "seq": 30,
+    "title": "Order shirts",
+    "kind": "TODO",
+    "when": "",
+    "day": "",
+    "at": "",
+    "dri": [],
+    "helpers": [],
+    "status": "Not started",
+    "notes": "",
+    "for": []
+   }
+  },
+  {
+   "path": "rows/task-04",
+   "data": {
+    "t": "tasks",
+    "seq": 40,
+    "title": "Collect contributions",
+    "kind": "TODO",
+    "when": "",
+    "day": "",
+    "at": "",
+    "dri": [],
+    "helpers": [],
+    "status": "Not started",
+    "notes": "",
+    "for": []
+   }
+  },
+  {
+   "path": "rows/task-05",
+   "data": {
+    "t": "tasks",
+    "seq": 50,
+    "title": "Shop for groceries",
+    "kind": "TODO",
+    "when": "Day before",
+    "day": "",
+    "at": "",
+    "dri": [],
+    "helpers": [],
+    "status": "Not started",
+    "notes": "",
+    "for": []
+   }
+  },
+  {
+   "path": "rows/task-06",
+   "data": {
+    "t": "tasks",
+    "seq": 60,
+    "title": "Pack the cars",
+    "kind": "TODO",
+    "when": "Day before",
+    "day": "",
+    "at": "",
+    "dri": [],
+    "helpers": [],
+    "status": "Not started",
+    "notes": "",
+    "for": []
+   }
+  },
+  {
+   "path": "rows/task-07",
+   "data": {
+    "t": "tasks",
+    "seq": 70,
+    "title": "Pick up the keys",
+    "kind": "TODO",
+    "when": "Arrival",
+    "day": "",
+    "at": "",
+    "dri": [],
+    "helpers": [],
+    "status": "Not started",
+    "notes": "",
+    "for": []
+   }
+  },
+  {
+   "path": "rows/task-08",
+   "data": {
+    "t": "tasks",
+    "seq": 80,
+    "title": "Label the rooms",
+    "kind": "TODO",
+    "when": "Arrival",
+    "day": "",
+    "at": "",
+    "dri": [],
+    "helpers": [],
+    "status": "Not started",
+    "notes": "",
+    "for": []
+   }
+  },
+  {
+   "path": "rows/task-09",
+   "data": {
+    "t": "tasks",
+    "seq": 90,
+    "title": "Decorate",
+    "kind": "TODO",
+    "when": "Party setup",
+    "day": "",
+    "at": "",
+    "dri": [],
+    "helpers": [],
+    "status": "Not started",
+    "notes": "",
+    "for": []
+   }
+  },
+  {
+   "path": "rows/task-10",
+   "data": {
+    "t": "tasks",
+    "seq": 100,
+    "title": "Set the tables",
+    "kind": "TODO",
+    "when": "Party setup",
+    "day": "",
+    "at": "",
+    "dri": [],
+    "helpers": [],
+    "status": "Not started",
+    "notes": "",
+    "for": []
+   }
+  },
+  {
+   "path": "rows/task-11",
+   "data": {
+    "t": "tasks",
+    "seq": 110,
+    "title": "Strip the beds",
+    "kind": "TODO",
+    "when": "Pack-up",
+    "day": "",
+    "at": "",
+    "dri": [],
+    "helpers": [],
+    "status": "Not started",
+    "notes": "",
+    "for": []
+   }
+  },
+  {
+   "path": "rows/task-12",
+   "data": {
+    "t": "tasks",
+    "seq": 120,
+    "title": "Take out the trash",
+    "kind": "TODO",
+    "when": "Pack-up",
+    "day": "",
+    "at": "",
+    "dri": [],
+    "helpers": [],
+    "status": "Not started",
+    "notes": "",
+    "for": []
+   }
+  },
+  {
+   "path": "rows/task-13",
+   "data": {
+    "t": "tasks",
+    "seq": 130,
+    "title": "Walk through every room",
+    "kind": "TODO",
+    "when": "Check-out",
+    "day": "",
+    "at": "",
+    "dri": [],
+    "helpers": [],
+    "status": "Not started",
+    "notes": "",
+    "for": []
+   }
+  },
+  {
+   "path": "rows/task-14",
+   "data": {
+    "t": "tasks",
+    "seq": 140,
+    "title": "Return the keys",
+    "kind": "TODO",
+    "when": "Check-out",
+    "day": "",
+    "at": "",
+    "dri": [],
+    "helpers": [],
+    "status": "Not started",
+    "notes": "",
+    "for": []
+   }
+  }
+ ]
+}

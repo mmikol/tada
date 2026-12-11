@@ -1,0 +1,262 @@
+/* Glass: the look laid over app.css, after it. What floats over the page, the side list, menus, the toast, the chat and its button are panes of glass over a
+   soft wallpaper; cards, tiles and buttons are a thinner glass. This device chooses how much (Settings, This device: Glass Off, Subtle or Full, kept as
+   app.glass) and its colour (Glass tint, app.tint). first.js puts both on <html> before the page is drawn (data-glass, data-tint), and data-lens where the
+   browser can bend what is behind a pane (Chromium: an SVG filter in index.html). Off is the app exactly as app.css draws it.
+   Only the panes that float over the page blur what is behind them; a card lies on the wallpaper alone, so it is a tinted sheet, cheap to draw.
+   Text keeps its contrast on every pane: secondary text and the accent are a shade deeper under glass, and the wallpaper is kept pale where text
+   sits on it. Two things here are whimsy's, and go when it is off: the wallpaper's washes shift, and glass catches the light where it is pointed at.
+   Screen only: paper is untouched. */
+
+:root:not([data-glass="off"]){
+  --g-tint:transparent; --g-c1:#0a84ff; --g-c2:#5ac8fa; --g-c3:#a5a3ff; --g-c4:#5ac8fa;     /* Clear: no tint on the panes; a pale blue wallpaper after the accent */
+  --g-tq:7%;                    /* how much of the tint goes into a pane */
+  --g-wa:34%;                   /* how much colour the wallpaper has, at its strongest */
+  --g-blur:1.25rem; --g-sat:170%;
+  --g-as:.62; --g-ap:.8; --g-ak:.8; --g-ab:.74;     /* the side list, a menu, a card, a button: how solid each is */
+  --g-shl:1;                    /* how bright the sheen across a pane is */
+  --g-af:.1; --g-clear:blur(.1875rem) saturate(165%);      /* what floats over the page: how solid, and how it softens what is under it */
+  --g-dq:6; --g-dk:2;           /* how much of a day's colour is in its card on the Agenda, in hundredths, and how much more at its corner */
+}
+:root[data-glass="full"]{
+  --g-tq:11%; --g-wa:52%; --g-blur:.875rem; --g-sat:200%;
+  --g-as:.46; --g-ap:.66; --g-ak:.7; --g-ab:.64; --g-shl:1.5; --g-af:.03; --g-clear:blur(.0938rem) saturate(190%); --g-dq:8; --g-dk:1.75;
+}
+:root[data-tint="ocean"]{--g-tint:#0a84ff;--g-c1:#0a84ff;--g-c2:#00c7be;--g-c3:#5e5ce6;--g-c4:#00c7be}
+:root[data-tint="sunset"]{--g-tint:#ff7a3d;--g-c1:#ff9500;--g-c2:#ff2d55;--g-c3:#ffcc00;--g-c4:#ff2d55}
+:root[data-tint="mint"]{--g-tint:#30c48d;--g-c1:#34c759;--g-c2:#00c7be;--g-c3:#9be15d;--g-c4:#00c7be}
+:root[data-tint="lilac"]{--g-tint:#af52de;--g-c1:#bf5af2;--g-c2:#ff6fae;--g-c3:#5e5ce6;--g-c4:#ff6fae}
+
+/* ---------- the panes, as colours: light ---------- */
+:root:not([data-glass="off"]){
+  --g-rgb:255 255 255;          /* what a pane is made of */
+  --g-wam:1;                    /* the wallpaper's strength in this mode */
+  --g-shm:.55;                  /* the sheen's strength in this mode */
+  --g-hi:rgb(255 255 255 / .9); --g-hi2:rgb(255 255 255 / .4);      /* the light caught on a pane's top edge, and round its rim */
+  --g-hi3:rgb(255 255 255 / .55); --g-lo:rgb(60 40 20 / .05);      /* the light from above and to the left catches its left edge too; its lower edge is a shade darker, as thick glass is */
+  --g-edge:rgb(0 0 0 / .07);    /* the hairline that holds a pane against a light page */
+  --g-drop:rgb(18 28 45 / .14); /* its shadow */
+  --g-btn-ink:3%;               /* how much darker than the glass a button is */
+  --muted:#57575c; --accent:#0066cc;      /* a shade deeper, so text stays clear on a tinted pane and on the washes */
+}
+
+/* ---------- dark: its buttons are white glass at a lower strength, its accent text a little lighter on them ---------- */
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]):not([data-glass="off"]){
+    --g-rgb:30 30 32; --g-wam:.68; --g-shm:.07;
+    --g-hi:rgb(255 255 255 / .2); --g-hi2:rgb(255 255 255 / .08); --g-edge:rgb(0 0 0 / .55); --g-drop:rgb(0 0 0 / .5); --g-btn-ink:0%;
+    --g-hi3:rgb(255 255 255 / .1); --g-lo:rgb(0 0 0 / .35);
+    --muted:#aeaeb2; --accent:#0a84ff; --g-fill-accent:#0a6fd8;
+    --g-btn:rgb(255 255 255 / calc(var(--g-ab) * .14)); --g-btn-h:rgb(255 255 255 / calc(var(--g-ab) * .19)); --g-btn-text:#66b2ff; --g-dq:9; --g-dk:2;
+  }
+  :root[data-glass="full"]:not([data-theme="light"]){--g-as:.6}
+}
+:root[data-theme="dark"]:not([data-glass="off"]){
+  --g-rgb:30 30 32; --g-wam:.68; --g-shm:.07;
+  --g-hi:rgb(255 255 255 / .2); --g-hi2:rgb(255 255 255 / .08); --g-edge:rgb(0 0 0 / .55); --g-drop:rgb(0 0 0 / .5); --g-btn-ink:0%;
+  --g-hi3:rgb(255 255 255 / .1); --g-lo:rgb(0 0 0 / .35);
+  --muted:#aeaeb2; --accent:#0a84ff; --g-fill-accent:#0a6fd8;
+  --g-btn:rgb(255 255 255 / calc(var(--g-ab) * .14)); --g-btn-h:rgb(255 255 255 / calc(var(--g-ab) * .19)); --g-btn-text:#66b2ff; --g-dq:9; --g-dk:2;
+}
+:root[data-theme="dark"][data-glass="full"]{--g-as:.6}
+
+/* ---------- what the numbers and colours make ---------- */
+:root:not([data-glass="off"]){
+  --g-side:color-mix(in srgb, var(--g-tint) var(--g-tq), rgb(var(--g-rgb) / var(--g-as)));
+  --g-pop:color-mix(in srgb, var(--g-tint) calc(var(--g-tq) * .7), rgb(var(--g-rgb) / var(--g-ap)));
+  --g-card:color-mix(in srgb, var(--g-tint) calc(var(--g-tq) * .45), rgb(var(--g-rgb) / var(--g-ak)));
+  --g-btn:color-mix(in srgb, var(--ink) var(--g-btn-ink), rgb(255 255 255 / var(--g-ab)));
+  --g-btn-h:rgb(255 255 255 / calc(var(--g-ab) * .5 + .5));      /* a button under the pointer brightens, like glass catching the light */
+  --g-sheen:linear-gradient(170deg, rgb(255 255 255 / calc(var(--g-shm) * var(--g-shl))), rgb(255 255 255 / 0) 42%);
+  --g-filter:blur(var(--g-blur)) saturate(var(--g-sat));
+  --g-sheen-accent:linear-gradient(180deg, rgb(255 255 255 / .26), rgb(255 255 255 / 0) 22%);      /* light on an accent pane's top edge, clear of its text */
+  --g-rim:inset 0 1px 0 var(--g-hi), inset 1px 0 0 var(--g-hi3), inset 0 0 0 1px var(--g-hi2), inset 0 -1px 0 var(--g-lo);
+  --g-lift:0 0 0 .5px var(--g-edge), 0 .375rem 1.25rem -.5rem var(--g-drop);
+  --g-float:0 0 0 .5px var(--g-edge), 0 .75rem 2.25rem -.5rem var(--g-drop), 0 .125rem .375rem -.125rem var(--g-drop);
+  --g-b1:color-mix(in srgb, var(--g-c1) calc(var(--g-wa) * var(--g-wam)), transparent);
+  --g-b2:color-mix(in srgb, var(--g-c2) calc(var(--g-wa) * var(--g-wam) * .8), transparent);
+  --g-b3:color-mix(in srgb, var(--g-c3) calc(var(--g-wa) * var(--g-wam) * .9), transparent);
+  --g-b4:color-mix(in srgb, var(--g-c4) calc(var(--g-wa) * var(--g-wam) * .8), transparent);
+}
+
+@keyframes lg-drift{from{transform:none}50%{transform:translate(1.5vmax,-1.25vmax) rotate(1.25deg)}to{transform:translate(-1.5vmax,1.25vmax) scale(1.03)}}
+@media screen{
+  /* ---------- the wallpaper: soft washes in the tint's colours, strongest at the corners, under everything ---------- */
+  :root:not([data-glass="off"]) body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background:
+      radial-gradient(60vmax 48vmax at 4% -4%, var(--g-b1), transparent 72%),
+      radial-gradient(52vmax 44vmax at 100% 2%, var(--g-b2), transparent 70%),
+      radial-gradient(60vmax 52vmax at 96% 102%, var(--g-b3), transparent 72%),
+      radial-gradient(48vmax 44vmax at 0% 100%, var(--g-b4), transparent 68%)}
+  /* With whimsy on, the washes shift with each new page; in Lots they also drift, slowly, and rest while the tab is hidden (whimsy.js). A larger sheet, so it can
+     move without its edge showing; at rest exactly where the calm wallpaper is. */
+  :root:not([data-glass="off"]):not([data-whimsy="off"]) body::before{inset:-10vmax;
+    background:
+      radial-gradient(60vmax 48vmax at calc(10vmax + 4vw) calc(10vmax - 4vh), var(--g-b1), transparent 72%),
+      radial-gradient(52vmax 44vmax at calc(10vmax + 100vw) calc(10vmax + 2vh), var(--g-b2), transparent 70%),
+      radial-gradient(60vmax 52vmax at calc(10vmax + 96vw) calc(10vmax + 102vh), var(--g-b3), transparent 72%),
+      radial-gradient(48vmax 44vmax at 10vmax calc(10vmax + 100vh), var(--g-b4), transparent 68%);
+    transition:translate 1.6s var(--lg-out),scale 1.6s var(--lg-out)}
+  :root:not([data-glass="off"]):not([data-whimsy="off"])[data-wash="1"] body::before{translate:-4vmax 3vmax;scale:1.05}
+  :root:not([data-glass="off"]):not([data-whimsy="off"])[data-wash="2"] body::before{translate:3vmax -3vmax;scale:.97}
+  :root:not([data-glass="off"]):not([data-whimsy="off"])[data-wash="3"] body::before{translate:4vmax 3.5vmax;scale:1.04}
+  :root:not([data-glass="off"])[data-whimsy="lots"] body::before{animation:lg-drift 80s ease-in-out infinite alternate}
+  :root[data-away] body::before{animation-play-state:paused}
+
+  /* ---------- what floats over the page, with no bar behind it: Menu, the logo and the event's name; the stack of controls ----------
+     Each is a drop of clear glass: hardly any white of its own, what passes under it softened and brighter, its edge catching the light at the top left
+     and, through the glass, at the bottom right. */
+  :root:not([data-glass="off"]) body.app :is(.bar-a,.bar-b,.bar-c){position:relative;
+    background:linear-gradient(165deg, rgb(255 255 255 / calc(var(--g-shm) * .55)), rgb(255 255 255 / calc(var(--g-shm) * .12)) 38%, rgb(255 255 255 / 0) 70%, rgb(255 255 255 / calc(var(--g-shm) * .3))),rgb(var(--g-rgb) / var(--g-af));
+    -webkit-backdrop-filter:var(--g-clear);backdrop-filter:var(--g-clear);
+    box-shadow:inset 0 0 .625rem var(--g-hi2),inset 0 .25rem .5rem -.25rem var(--g-hi3),inset 0 -.3125rem .5rem -.3125rem var(--g-drop),0 0 0 .5px var(--g-edge),0 .75rem 1.75rem -.5rem var(--g-drop),0 .1875rem .5rem -.125rem var(--g-drop)}
+  :root:not([data-glass="off"]) body.app :is(.bar-a,.bar-b,.bar-c)::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.25px;pointer-events:none;
+    background:linear-gradient(135deg, var(--g-hi), var(--g-hi2) 28%, transparent 46%, transparent 58%, var(--g-hi2) 76%, var(--g-hi));
+    -webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+  :root:not([data-glass="off"]) body.app .save[data-s="demo"]{color:var(--ink)}
+  :root:not([data-glass="off"]) body.app .undo .btn:not(.mm-pop *){background:none;box-shadow:none}
+  :root:not([data-glass="off"]) body.app .undo .btn:not(.mm-pop *):hover:not(:disabled){background:color-mix(in srgb, var(--ink) 8%, transparent)}
+  /* the logo: a hairline round it and a soft shadow, as the panes have */
+  :root:not([data-glass="off"]) body.app :is(.bar-logo img,.ident .mark.logo .m-logo){box-shadow:0 0 0 .5px var(--g-edge),0 .25rem .75rem -.25rem var(--g-drop)}
+
+  /* ---------- the side list ---------- */
+  :root:not([data-glass="off"]) body.app .side{background:var(--g-sheen),var(--g-side);border-right:0;      /* on a wide screen only the wallpaper is behind it, as soft as a blur would make it: nothing to blur */
+    box-shadow:inset -1px 0 0 var(--g-hi2),.5px 0 0 var(--g-edge)}
+  @media (max-width:759px), (max-height:479px){
+    :root:not([data-glass="off"]) body.app .side{-webkit-backdrop-filter:var(--g-filter);backdrop-filter:var(--g-filter);box-shadow:inset -1px 0 0 var(--g-hi2),.5px 0 0 var(--g-edge),0 0 2.5rem rgb(0 0 0 / .2);
+      --g-side:color-mix(in srgb, var(--g-tint) var(--g-tq), rgb(var(--g-rgb) / max(var(--g-as), .84)))}      /* drawn over the page: firmer, so its words stay clear */
+  }
+  :root:not([data-glass="off"]) body:not(.app) .side{background:none;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}
+  :root:not([data-glass="off"]) .nav a{border-radius:.625rem}
+  :root:not([data-glass="off"]) .nav a:hover{background:color-mix(in srgb, var(--ink) 8%, transparent)}
+  /* the page you are on, and the list shown: a drop of the same clear glass as the controls */
+  :root:not([data-glass="off"]) :is(.nav a[aria-current="page"],.lseg a[aria-current]){color:var(--ink);
+    background:linear-gradient(165deg, rgb(255 255 255 / calc(var(--g-shm) * 1.1)), rgb(255 255 255 / calc(var(--g-shm) * .35)) 45%, rgb(255 255 255 / calc(var(--g-shm) * .12)) 75%, rgb(255 255 255 / calc(var(--g-shm) * .7)));
+    box-shadow:inset 1px 1px .5px -.25px var(--g-hi),inset -1px -1px .5px -.25px var(--g-hi3),inset 0 0 .5rem var(--g-hi2),inset 0 -.25rem .375rem -.25rem var(--g-drop),0 0 0 .5px var(--g-edge),0 .375rem .875rem -.375rem var(--g-drop),0 .0625rem .1875rem var(--g-edge)}
+  /* picked up, it is the clearest glass: its rim and the light on it, and what it passes over a little brighter through it */
+  :root:not([data-glass="off"]) .lens{-webkit-backdrop-filter:saturate(180%) brightness(calc(1 + var(--up) * .05));backdrop-filter:saturate(180%) brightness(calc(1 + var(--up) * .05));
+    box-shadow:inset 1px 1px .5px -.25px var(--g-hi),inset -1px -1px .5px -.25px var(--g-hi3),inset 0 0 .625rem var(--g-hi2),inset 0 -.3125rem .5rem -.3125rem var(--g-drop),0 0 0 .5px var(--g-edge),0 calc(.375rem + var(--up) * .5rem) calc(.875rem + var(--up) * 1rem) -.375rem var(--g-drop),0 .0625rem .1875rem var(--g-edge)}
+  :root:not([data-glass="off"]) .lens i{background:linear-gradient(165deg, rgb(255 255 255 / calc(var(--g-shm) * .9)), rgb(255 255 255 / calc(var(--g-shm) * .2)) 40%, rgb(255 255 255 / 0) 70%, rgb(255 255 255 / calc(var(--g-shm) * .5)));opacity:calc(.7 - var(--up) * .35)}
+  :root:not([data-glass="off"]) .shade{background:rgb(10 14 24 / .26)}
+
+  /* ---------- menus, pickers and the sheet's sort-and-filter: glass that floats ---------- */
+  :root:not([data-glass="off"]) :is(.mm-pop,.gpop,.seek){background:var(--g-sheen),var(--g-pop);-webkit-backdrop-filter:var(--g-filter);backdrop-filter:var(--g-filter);
+    border:0;border-radius:1rem;box-shadow:var(--g-rim),var(--g-float)}
+  :root:not([data-glass="off"]) .mm-pop .btn{border-radius:.625rem}
+  :root:not([data-glass="off"]) #more>.mm-pop{background:var(--g-sheen),rgb(var(--g-rgb) / .97)}      /* glass on glass cannot blur the page: nearly solid */
+  :root:not([data-glass="off"]) :is(.gpop .gp-b,.gpop .gp-v,.seek-o){border-radius:.5rem}
+  :root:not([data-glass="off"]) :is(.gpop .gp-q,.seek-q){background:var(--surface)}
+
+  /* ---------- the toast: a dark pill of glass on a light page, a light one on a dark page ---------- */
+  :root:not([data-glass="off"]) .toast{background:linear-gradient(170deg, rgb(255 255 255 / .16), rgb(255 255 255 / 0) 55%),color-mix(in srgb, var(--ink) 86%, transparent);-webkit-backdrop-filter:var(--g-filter);backdrop-filter:var(--g-filter);
+    border-radius:999px;padding:.625rem .625rem .625rem 1.125rem;box-shadow:inset 0 1px 0 rgb(255 255 255 / .22),inset 0 0 0 .5px rgb(255 255 255 / .14),0 .875rem 2rem -.5rem rgb(0 0 0 / .35)}
+  :root:not([data-glass="off"]) .toast:not(:has(>button:not([hidden]))){padding-right:1.125rem}
+  :root:not([data-glass="off"]) .toast button{border-radius:999px;padding:.25rem .875rem;background:rgb(127 127 127 / .3);box-shadow:inset 0 1px 0 rgb(255 255 255 / .18)}
+
+  /* ---------- the chat button: an orb of orange glass ---------- */
+  :root:not([data-glass="off"]) .ai-fab{background:radial-gradient(120% 120% at 30% 18%, rgb(255 255 255 / .42), rgb(255 255 255 / 0) 46%),color-mix(in srgb, var(--mind) 84%, transparent);
+    -webkit-backdrop-filter:var(--g-filter);backdrop-filter:var(--g-filter);
+    box-shadow:inset 0 1px 1px rgb(255 255 255 / .65),inset 0 0 0 1px rgb(255 255 255 / .22),inset 0 -.25rem .5rem rgb(120 40 10 / .18),0 .5rem 1.25rem -.25rem rgb(140 50 20 / .4),0 .125rem .25rem rgb(0 0 0 / .12)}
+  /* the chat itself: a tall pane of glass by the button, the whole screen on a phone */
+  :root:not([data-glass="off"]) .ai{background:var(--g-sheen),var(--g-pop);-webkit-backdrop-filter:var(--g-filter);backdrop-filter:var(--g-filter);border:0;border-radius:1.25rem;box-shadow:var(--g-rim),var(--g-float)}
+  :root:not([data-glass="off"]) .ai-h,:root:not([data-glass="off"]) .ai-in,:root:not([data-glass="off"]) .ai-key{border-color:color-mix(in srgb, var(--line) 60%, transparent)}
+
+  /* ---------- buttons: capsules of glass; the main one in the accent, with light across its top ---------- */
+  :root:not([data-glass="off"]) .btn{background:var(--g-btn);border-radius:999px;box-shadow:inset 0 1px 0 var(--g-hi),inset 0 0 0 .5px var(--g-hi2),0 0 0 .5px var(--g-edge),0 1px 2px -1px var(--g-drop);color:var(--g-btn-text,var(--accent))}
+  :root:not([data-glass="off"]) .btn:hover,:root:not([data-glass="off"]) .btn:disabled:hover{background:var(--g-btn-h)}
+  :root:not([data-glass="off"]) .btn.danger{color:var(--bad)}
+  :root:not([data-glass="off"]) .btn.pri{background:var(--g-sheen-accent),var(--g-fill-accent,var(--accent));color:var(--on-accent);
+    box-shadow:inset 0 1px 0 rgb(255 255 255 / .38),inset 0 0 0 .5px rgb(255 255 255 / .16),0 .3rem .8rem -.3rem color-mix(in srgb, var(--accent) 70%, transparent)}
+  :root:not([data-glass="off"]) .btn.pri:hover{background:var(--g-sheen-accent),color-mix(in srgb, var(--g-fill-accent,var(--accent)) 90%, #fff);opacity:1}
+  :root:not([data-glass="off"]) :is(.mm-pop,.gpop,.seek) .btn{background:none;box-shadow:none;color:var(--ink)}
+  :root:not([data-glass="off"]) :is(.mm-pop,.gpop,.seek) .btn.danger{color:var(--bad)}
+  :root:not([data-glass="off"]) .mm-pop .btn:hover{background:var(--g-fill-accent,var(--accent));color:var(--on-accent)}
+  :root:not([data-glass="off"]) .nmm .mm-pop .btn.danger:hover{background:var(--bad);color:#fff}
+  :root:not([data-glass="off"]) .eb{color:var(--g-btn-text,var(--accent));border-radius:999px}
+  :root:not([data-glass="off"]) :is(form.ga.add>.ga-i,.mf-t){color:var(--g-btn-text,var(--accent))}
+  :root:not([data-glass="off"]) form.ga.add>input::placeholder{color:var(--g-btn-text,var(--accent))}
+  :root:not([data-glass="off"]) form.ga.add:focus-within>input::placeholder{color:var(--muted)}
+
+  /* ---------- segmented controls: a groove of glass, the chosen part a lens lifted out of it ---------- */
+  :root:not([data-glass="off"]) .seg{background:color-mix(in srgb, var(--ink) 7%, transparent);border-radius:999px;padding:.1875rem;box-shadow:inset 0 1px 2px rgb(0 0 0 / .08),inset 0 0 0 .5px var(--g-edge)}
+  :root:not([data-glass="off"]) :is(.seg button,.seg a){border-radius:999px}
+  :root:not([data-glass="off"]) :is(.seg button,.seg a)[aria-pressed="true"]{background:var(--g-sheen),rgb(var(--g-rgb) / .92);box-shadow:inset 0 1px 0 var(--g-hi),inset 0 0 0 .5px var(--g-hi2),0 .1875rem .625rem -.125rem rgb(0 0 0 / .16),0 0 0 .5px var(--g-edge)}
+  :root:not([data-glass="off"]) .lseg a{background:var(--g-btn);border-color:transparent;box-shadow:inset 0 1px 0 var(--g-hi),inset 0 0 0 .5px var(--g-hi2),0 0 0 .5px var(--g-edge)}
+  :root:not([data-glass="off"]) body:not(.lensing) .lseg a:not([aria-current]):hover{background:var(--g-btn-h)}
+
+  /* ---------- cards and tiles: a thinner glass that lies on the wallpaper (no blur: there is nothing behind it to blur) ---------- */
+  :root:not([data-glass="off"]) :is(.box:not(.shb),.kpi,.card,.pjump,.run-tl,.scroll:has(>table:not(.pt))){background:var(--g-sheen),var(--g-card);box-shadow:var(--g-rim),var(--g-lift)}
+  :root:not([data-glass="off"]) section.box+section.box{box-shadow:inset 0 0 0 1px var(--g-hi2),var(--g-lift)}
+  :root:not([data-glass="off"]) .box:has(>.pad>.ed:only-child){border:0}
+  :root:not([data-glass="off"]) .cards.home .card,:root:not([data-glass="off"]) .cards .card{border-radius:1rem}
+  :root:not([data-glass="off"]) .card:hover{box-shadow:var(--g-rim),0 0 0 .5px var(--g-edge),0 .75rem 1.75rem -.75rem var(--g-drop)}
+  :root:not([data-glass="off"]) .kpi{border-radius:1rem}
+  /* a day's rows: one card of glass, its rows ruled inside it */
+  :root:not([data-glass="off"]) .ev{background:var(--g-card)}
+  :root:not([data-glass="off"]) .evl{border-radius:.75rem;box-shadow:var(--g-lift)}
+  /* the forms that open under a title: glass edged in the accent */
+  :root:not([data-glass="off"]) :is(.nf,.newev){background:var(--g-sheen),var(--g-card);box-shadow:var(--g-rim),0 0 0 2px var(--accent-soft),var(--g-lift)}
+  /* a sheet keeps a solid ground: its cells are pinned and scroll under each other, and a page of figures reads best on white */
+  :root:not([data-glass="off"]) .shb{box-shadow:0 0 0 .5px var(--g-edge),var(--g-lift);border-color:transparent}
+  /* on the Agenda alone a day's card takes the colour chosen for its day: a soft wash over the whole card, deeper at its top left, its words as clear as on
+     white */
+  :root:not([data-glass="off"]) .box.agd:has(>.gh>.dot){
+    background:radial-gradient(130% 110% at 0 0, color-mix(in srgb, var(--d) calc(var(--g-dq) * var(--g-dk) * 1%), transparent), transparent 62%),
+      linear-gradient(color-mix(in srgb, var(--d) calc(var(--g-dq) * 1%), transparent), color-mix(in srgb, var(--d) calc(var(--g-dq) * 1%), transparent)),var(--g-sheen),var(--g-card)}
+  /* pressed: the glass gives under the finger, its light going in, as a key does */
+  :root:not([data-glass="off"]) :is(.btn,.lseg a,.menu):active:not(:disabled){box-shadow:inset 0 1px 2.5px rgb(0 0 0 / .16),inset 0 0 0 .5px var(--g-edge)}
+  :root:not([data-glass="off"]) .btn.pri:active:not(:disabled){box-shadow:inset 0 1px 3px rgb(0 0 0 / .3),inset 0 0 0 .5px rgb(0 0 0 / .1)}
+}
+/* a day's colour, for its card on the agenda, which shows it only by a dot */
+.agd:has(>.gh>.dot.c0){--d:var(--c0)} .agd:has(>.gh>.dot.c1){--d:var(--c1)} .agd:has(>.gh>.dot.c2){--d:var(--c2)} .agd:has(>.gh>.dot.c3){--d:var(--c3)} .agd:has(>.gh>.dot.c4){--d:var(--c4)} .agd:has(>.gh>.dot.c5){--d:var(--c5)} .agd:has(>.gh>.dot.c6){--d:var(--c6)} .agd:has(>.gh>.dot.c7){--d:var(--c7)}
+@container view (max-width:40rem){
+  :root:not([data-glass="off"]) .shb{box-shadow:none}
+}
+
+/* ---------- the light the pointer or a finger throws on glass, with whimsy on: over the pane, under its words (whimsy.js says where) ---------- */
+:root{--lr:2.75rem;--lg-glow:color-mix(in srgb, var(--g-c1,#0a84ff) 16%, transparent)}
+:root[data-whimsy="lots"]{--lr:3.5rem;--lg-glow:color-mix(in srgb, var(--g-c1,#0a84ff) 22%, transparent)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--lg-glow:rgb(255 255 255 / .13)}:root[data-whimsy="lots"]:not([data-theme="light"]){--lg-glow:rgb(255 255 255 / .2)}}
+:root[data-theme="dark"]{--lg-glow:rgb(255 255 255 / .13)}
+:root[data-theme="dark"][data-whimsy="lots"]{--lg-glow:rgb(255 255 255 / .2)}
+@media screen{
+  :root:not([data-whimsy="off"]) .lg-rel{position:relative}
+  :root:not([data-whimsy="off"]) .lg-lit{isolation:isolate}
+  :root:not([data-whimsy="off"]) .lg-lit::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;
+    background:radial-gradient(circle var(--lr) at var(--lx,50%) var(--ly,50%), var(--lg-glow), transparent);animation:lg-fade .18s ease-out}
+  :root:not([data-whimsy="off"]) .btn.pri.lg-lit{--lg-glow:rgb(255 255 255 / .22)}
+}
+
+/* ---------- bending what is behind: Full, in a browser that can (data-lens, Chromium); everywhere else the panes only blur. The blur comes first
+   (Chromium drops a blur that follows the bend), then the pane bends what it blurred, most at its edges, like the rim of a lens ---------- */
+@media screen{
+  :root:not([data-glass="off"])[data-lens] body.app :is(.bar-a,.bar-b,.bar-c){-webkit-backdrop-filter:var(--g-clear) url(#lg-bend-y);backdrop-filter:var(--g-clear) url(#lg-bend-y)}      /* these bend in Subtle too */
+  :root[data-glass="full"][data-lens] .toast{-webkit-backdrop-filter:blur(.5rem) saturate(var(--g-sat)) url(#lg-bend-y);backdrop-filter:blur(.5rem) saturate(var(--g-sat)) url(#lg-bend-y)}
+  :root[data-glass="full"][data-lens] .ai-fab{-webkit-backdrop-filter:blur(.1875rem) saturate(var(--g-sat)) url(#lg-bend-orb);backdrop-filter:blur(.1875rem) saturate(var(--g-sat)) url(#lg-bend-orb)}
+  :root[data-glass="full"][data-lens] :is(.mm-pop,.gpop,.seek){-webkit-backdrop-filter:blur(.625rem) saturate(var(--g-sat)) url(#lg-bend);backdrop-filter:blur(.625rem) saturate(var(--g-sat)) url(#lg-bend)}
+}
+.lg-defs{position:absolute;width:0;height:0;overflow:hidden;pointer-events:none}
+
+/* ---------- a browser that cannot blur: the panes that float over the page are nearly solid, so what is under them never shows through sharp ---------- */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))){
+  :root:not([data-glass="off"]){--g-as:.92;--g-ap:.97;--g-af:.95}
+  @media screen{:root:not([data-glass="off"]) .toast{background:var(--g-sheen),var(--ink)}}
+}
+
+/* ---------- a device that asks for less: solid panes for less see-through, firmer edges for more contrast ---------- */
+@media (prefers-reduced-transparency: reduce){
+  :root:not([data-glass="off"]){--g-as:1;--g-ap:1;--g-ak:1;--g-ab:1;--g-af:1;--g-clear:none;--g-wam:.35;--g-filter:none}
+  :root:not([data-glass="off"]) :is(.bar-a,.bar-b,.bar-c,.side,.mm-pop,.gpop,.seek,.toast,.ai-fab,.ai){-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+  :root:not([data-glass="off"]) .toast{background:var(--ink)}
+  :root:not([data-glass="off"]) .ai-fab{background:var(--mind)}
+}
+@media (prefers-contrast: more){
+  :root:not([data-glass="off"]){--g-as:1;--g-ap:1;--g-ak:1;--g-ab:1;--g-af:1;--g-clear:none;--g-wam:0;--g-shm:0;--g-filter:none;--g-edge:color-mix(in srgb, var(--ink) 55%, transparent);--g-hi2:transparent;--muted:color-mix(in srgb, var(--ink) 78%, var(--bg))}
+  :root:not([data-glass="off"]) :is(.bar-a,.bar-b,.bar-c,.side,.mm-pop,.gpop,.seek,.toast,.ai-fab,.ai){-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+  :root:not([data-glass="off"]) .toast{background:var(--ink)}
+  :root:not([data-glass="off"]) :is(.btn,.lseg a,.seg){box-shadow:0 0 0 1px var(--g-edge)}
+  :root:not([data-glass="off"]) body::before{display:none}
+}
+@media (forced-colors: active){
+  :root:not([data-glass="off"]) body::before{display:none}
+  :root:not([data-glass="off"]) *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+}
